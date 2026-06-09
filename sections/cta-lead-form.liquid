@@ -1,0 +1,136 @@
+<section class="premium-cta" style="background:{{ section.settings.bg }}">
+  <div class="premium-cta-wrap">
+
+    <div class="premium-left">
+      <h2>{{ section.settings.heading }}</h2>
+      <p>{{ section.settings.text }}</p>
+    </div>
+
+    <div class="premium-form">
+      {% form 'contact' %}
+
+      <div class="grid">
+        <input type="text" name="contact[name]" placeholder="Your Name" required>
+        <input type="tel" name="contact[phone]" placeholder="Phone">
+        <input type="email" name="contact[email]" placeholder="Email" required>
+
+        <select name="contact[service]">
+          <option>Select Service</option>
+          <option>Amazon Management</option>
+          <option>Amazon USA Launch</option>
+          <option>Advertising Management</option>
+          <option>Listing Optimization</option>
+        </select>
+      </div>
+
+      <textarea name="contact[body]" placeholder="Tell us about your requirement"></textarea>
+
+      <button type="submit" style="background:{{ section.settings.button }}">
+        {{ section.settings.button_text }}
+      </button>
+
+      {% endform %}
+    </div>
+
+  </div>
+</section>
+
+<style>
+.premium-cta{
+padding:90px 20px;
+}
+
+.premium-cta-wrap{
+max-width:1200px;
+margin:auto;
+display:flex;
+gap:70px;
+align-items:center;
+}
+
+.premium-left{
+width:45%;
+color:#fff;
+}
+
+.premium-left h2{
+font-size:56px;
+margin-bottom:20px;
+font-weight:700;
+}
+
+.premium-left p{
+font-size:18px;
+opacity:0.9;
+line-height:1.6;
+}
+
+.premium-form{
+width:55%;
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(12px);
+padding:40px;
+border-radius:20px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+margin-bottom:15px;
+}
+
+.premium-form input,
+.premium-form select,
+.premium-form textarea{
+width:100%;
+padding:14px;
+border-radius:10px;
+border:none;
+}
+
+.premium-form textarea{
+height:120px;
+margin-bottom:15px;
+}
+
+.premium-form button{
+width:100%;
+padding:16px;
+border:none;
+border-radius:40px;
+color:#fff;
+font-weight:600;
+cursor:pointer;
+font-size:16px;
+}
+
+@media(max-width:768px){
+.premium-cta-wrap{
+flex-direction:column;
+}
+.premium-left,.premium-form{
+width:100%;
+}
+.premium-left h2{
+font-size:34px;
+}
+.grid{
+grid-template-columns:1fr;
+}
+}
+</style>
+
+{% schema %}
+{
+"name":"Premium CTA Form",
+"settings":[
+{"type":"text","id":"heading","label":"Heading","default":"Book A Free Strategy Call"},
+{"type":"textarea","id":"text","label":"Description","default":"Tell us about your business and our experts will connect shortly."},
+{"type":"color","id":"bg","label":"Background","default":"#1d3fbf"},
+{"type":"color","id":"button","label":"Button Color","default":"#0b2bd1"},
+{"type":"text","id":"button_text","label":"Button Text","default":"Book Strategy Call"}
+],
+"presets":[{"name":"Premium CTA Form"}]
+}
+{% endschema %}

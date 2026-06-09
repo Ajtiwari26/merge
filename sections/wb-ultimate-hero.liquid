@@ -1,0 +1,198 @@
+<section class="wb-hero">
+  <div class="wb-container">
+
+    <h1 class="wb-heading">
+      {{ section.settings.line1 }}<br>
+      <span class="wb-highlight">{{ section.settings.highlight }}</span><br>
+      {{ section.settings.line3 }}
+    </h1>
+
+    <p class="wb-subtext">
+      {{ section.settings.subtext }}
+    </p>
+
+    {% if section.settings.show_buttons %}
+      <div class="wb-buttons">
+
+        {% if section.settings.show_btn1 %}
+          <a href="{{ section.settings.btn1_link }}" class="wb-btn primary">
+            {{ section.settings.btn1 }}
+          </a>
+        {% endif %}
+
+        {% if section.settings.show_btn2 %}
+          <a href="{{ section.settings.btn2_link }}" class="wb-btn secondary">
+            {{ section.settings.btn2 }}
+          </a>
+        {% endif %}
+
+      </div>
+    {% endif %}
+
+  </div>
+
+<style>
+.wb-hero{
+  background: {{ section.settings.bg }};
+  padding: {{ section.settings.padding_desktop }}px 20px;
+  text-align: {{ section.settings.align }};
+}
+
+.wb-container{
+  max-width: 1000px;
+  margin: auto;
+}
+
+.wb-heading{
+  font-size: {{ section.settings.heading_size }}px;
+  font-weight: {{ section.settings.font_weight }};
+  font-family: {{ section.settings.font }};
+  color: {{ section.settings.text }};
+  line-height: 1.2;
+}
+
+.wb-highlight{
+  display:inline-block;
+  padding:10px 18px;
+  background: {{ section.settings.highlight_bg }};
+  color: {{ section.settings.highlight_text }};
+  border-radius: {{ section.settings.highlight_radius }}px;
+  box-shadow:0 10px 30px {{ section.settings.glow }};
+}
+
+.wb-subtext{
+  font-size: {{ section.settings.subtext_size }}px;
+  margin-top: 15px;
+}
+
+.wb-buttons{
+  margin-top: {{ section.settings.btn_spacing }}px;
+}
+
+.wb-btn{
+  display:inline-block;
+  padding: {{ section.settings.btn_padding }}px {{ section.settings.btn_padding | times: 2 }}px;
+  border-radius: {{ section.settings.btn_radius }}px;
+  font-size: {{ section.settings.btn_size }}px;
+  text-decoration:none;
+  margin:5px;
+}
+
+.wb-btn.primary{
+  background: {{ section.settings.btn_bg }};
+  color: {{ section.settings.btn_text }};
+  border: {{ section.settings.btn_border }}px solid {{ section.settings.btn_border_color }};
+}
+
+.wb-btn.secondary{
+  background: transparent;
+  color: {{ section.settings.text }};
+  border: {{ section.settings.btn_border }}px solid {{ section.settings.text }};
+}
+
+/* MOBILE */
+@media(max-width:768px){
+  .wb-heading{
+    font-size: {{ section.settings.mobile_heading }}px;
+  }
+
+  .wb-hero{
+    padding: {{ section.settings.padding_mobile }}px 15px;
+  }
+
+  .wb-buttons{
+    display:flex;
+    flex-direction:column;
+  }
+
+  .wb-btn{
+    width:100%;
+    text-align:center;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "WB Ultimate Hero FINAL",
+  "settings": [
+
+    { "type": "text", "id": "line1", "label": "Line 1", "default": "Your Trusted Partner in" },
+    { "type": "text", "id": "highlight", "label": "Highlight Text", "default": "Business Growth" },
+    { "type": "text", "id": "line3", "label": "Line 3", "default": "Worldwide" },
+
+    { "type": "text", "id": "subtext", "label": "Subtext", "default": "Scale your business globally with Walbayzon." },
+
+    { "type": "checkbox", "id": "show_buttons", "label": "Show Buttons", "default": true },
+
+    { "type": "checkbox", "id": "show_btn1", "label": "Show Primary Button", "default": true },
+    { "type": "text", "id": "btn1", "label": "Primary Button Text", "default": "Get Started" },
+    { "type": "url", "id": "btn1_link", "label": "Primary Button Link" },
+
+    { "type": "checkbox", "id": "show_btn2", "label": "Show Secondary Button", "default": true },
+    { "type": "text", "id": "btn2", "label": "Secondary Button Text", "default": "Learn More" },
+    { "type": "url", "id": "btn2_link", "label": "Secondary Button Link" },
+
+    { "type": "color", "id": "bg", "label": "Background", "default": "#ffffff" },
+    { "type": "color", "id": "text", "label": "Text Color", "default": "#000000" },
+
+    { "type": "color", "id": "highlight_bg", "label": "Highlight Background", "default": "#22c55e" },
+    { "type": "color", "id": "highlight_text", "label": "Highlight Text Color", "default": "#000000" },
+    { "type": "color", "id": "glow", "label": "Glow Color", "default": "#22c55e" },
+
+    { "type": "color", "id": "btn_bg", "label": "Primary Button BG", "default": "#000000" },
+    { "type": "color", "id": "btn_text", "label": "Primary Button Text", "default": "#ffffff" },
+    { "type": "color", "id": "btn_border_color", "label": "Button Border Color", "default": "#000000" },
+
+    { "type": "range", "id": "heading_size", "min": 30, "max": 90, "step": 2, "default": 60, "label": "Heading Size" },
+    { "type": "range", "id": "mobile_heading", "min": 20, "max": 50, "step": 2, "default": 32, "label": "Mobile Heading Size" },
+
+    { "type": "range", "id": "subtext_size", "min": 12, "max": 24, "step": 1, "default": 16, "label": "Subtext Size" },
+
+    { "type": "range", "id": "btn_size", "min": 12, "max": 20, "step": 1, "default": 16, "label": "Button Text Size" },
+
+    { "type": "range", "id": "btn_padding", "min": 10, "max": 30, "step": 2, "default": 14, "label": "Button Padding" },
+    { "type": "range", "id": "btn_radius", "min": 0, "max": 30, "step": 2, "default": 10, "label": "Button Radius" },
+    { "type": "range", "id": "btn_border", "min": 0, "max": 5, "step": 1, "default": 2, "label": "Button Border Width" },
+
+    { "type": "range", "id": "btn_spacing", "min": 10, "max": 60, "step": 5, "default": 25, "label": "Buttons Spacing" },
+
+    { "type": "range", "id": "highlight_radius", "min": 0, "max": 30, "step": 2, "default": 12, "label": "Highlight Radius" },
+
+    { "type": "range", "id": "padding_desktop", "min": 40, "max": 150, "step": 10, "default": 100, "label": "Desktop Padding" },
+    { "type": "range", "id": "padding_mobile", "min": 20, "max": 100, "step": 10, "default": 50, "label": "Mobile Padding" },
+
+    {
+      "type": "select",
+      "id": "align",
+      "label": "Text Alignment",
+      "default": "center",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ]
+    },
+
+    {
+      "type": "select",
+      "id": "font_weight",
+      "label": "Font Weight",
+      "default": "800",
+      "options": [
+        { "value": "400", "label": "Normal" },
+        { "value": "600", "label": "Semi Bold" },
+        { "value": "800", "label": "Bold" }
+      ]
+    },
+
+    { "type": "text", "id": "font", "label": "Font Family", "default": "inherit" }
+
+  ],
+  "presets": [
+    {
+      "name": "WB Ultimate Hero FINAL"
+    }
+  ]
+}
+{% endschema %}

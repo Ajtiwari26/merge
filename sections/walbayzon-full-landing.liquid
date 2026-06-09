@@ -1,0 +1,1456 @@
+{{ 'walbayzon-custom-homepage.css' | asset_url | stylesheet_tag }}
+{% comment %}
+  Walbayzon All-in-One Landing Page Section
+  Compatible with Shopify Theme Editor
+{% endcomment %}
+
+<style>
+  .wb-landing-wrapper {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    font-family: 'Satoshi','General Sans',ui-sans-serif,system-ui,sans-serif;
+    background: oklch(0.99 0.005 80);
+    color: oklch(0.18 0.022 55);
+  }
+  .wb-landing-wrapper h1,
+  .wb-landing-wrapper h2,
+  .wb-landing-wrapper h3,
+  .wb-landing-wrapper h4 {
+    font-family: 'Satoshi','General Sans',sans-serif;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+  }
+  .gradient-warm { background: linear-gradient(135deg, oklch(0.98 0.02 75) 0%, oklch(0.94 0.05 70) 100%); }
+  .gradient-coffee { background: linear-gradient(135deg, oklch(0.22 0.025 50) 0%, oklch(0.16 0.02 45) 100%); }
+  .gradient-orange { background: linear-gradient(135deg, oklch(0.82 0.16 65) 0%, oklch(0.72 0.18 50) 100%); }
+  
+  .wb-marquee-track {
+    display: flex;
+    overflow: hidden;
+    user-select: none;
+    gap: 0px;
+  }
+  .animate-marquee {
+    display: flex;
+    gap: 0px;
+    animation: wb-marquee 35s linear infinite;
+  }
+  @keyframes wb-marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-25%); }
+  }
+  .fade-up { animation: fadeUp .8s cubic-bezier(.22,1,.36,1) both; }
+  @keyframes fadeUp { from { opacity:0; transform: translateY(16px) } to { opacity:1; transform: translateY(0) } }
+
+  /* Smooth transitions and hover overrides to match Netlify */
+  #services .group {
+    transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  }
+  #services .group:hover {
+    background-color: oklch(0.96 0.015 75) !important; /* Dull cream hover color */
+  }
+  #services .group .grid.h-12 {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  }
+  #services .group:hover .grid.h-12 {
+    background-color: oklch(0.78 0.16 65) !important; /* Brand Orange on hover */
+    color: oklch(0.225 0.028 55) !important; /* Coffee/Black icon on hover */
+  }
+
+  /* Hero rotator styles */
+  .hero-rotator-slide {
+    opacity: 0;
+    transform: scale(0.88) translateY(0);
+    transition: opacity 0.8s ease-in-out, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .hero-rotator-slide.active {
+    opacity: 1 !important;
+    transform: scale(1) translateY(0) !important;
+    pointer-events: auto !important;
+  }
+
+  /* Network Map styles */
+  .network-grid-line {
+    stroke: #26180f;
+    stroke-width: 1.2;
+    stroke-dasharray: 4 8;
+    stroke-opacity: 0.08;
+  }
+  .network-continent {
+    fill: #ffffff;
+    stroke: #e8e0d7;
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+    stroke-opacity: 0.45;
+  }
+  .animate-width {
+    stroke-opacity: 0.08;
+    stroke-width: 2px;
+    transition: stroke-width 0.3s, stroke-opacity 0.3s;
+  }
+  @keyframes pulseFlow {
+    0% { stroke-dashoffset: 240px; }
+    100% { stroke-dashoffset: 0; }
+  }
+  .signal-line {
+    stroke-dasharray: 60 180;
+    stroke-dashoffset: 240px;
+    stroke-opacity: 0.85;
+    stroke-width: 3px;
+    pointer-events: none;
+    animation: 3s linear infinite pulseFlow;
+  }
+  .delay-wave-0 { animation-delay: 0s; }
+  .delay-wave-1 { animation-delay: -2.25s; }
+  .delay-wave-2 { animation-delay: -1.5s; }
+  .delay-wave-3 { animation-delay: -0.75s; }
+  .network-node {
+    transform-box: fill-box;
+    transform-origin: 50%;
+    cursor: pointer;
+    will-change: transform;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    transform: scale(1);
+  }
+  .network-node:hover {
+    transform: scale(1.25);
+  }
+  .network-node:hover .node-bg {
+    stroke: #fc9f30;
+    stroke-width: 2px;
+  }
+  .network-node .node-label {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease-in-out;
+  }
+  .network-node:hover .node-label {
+    opacity: 1;
+  }
+  .center-node {
+    cursor: default;
+  }
+  .center-node:hover {
+    transform: scale(1.05);
+  }
+</style>
+
+<div class="wb-landing-wrapper min-h-screen bg-background">
+
+  <!-- ================= ANNOUNCEMENT BAR ================= -->
+  {% if section.settings.show_announcement %}
+    <div class="w-full bg-brand-orange-soft">
+      <div class="mx-auto flex max-w-7xl items-center justify-center gap-2 px-3 py-2 text-center text-[11px] font-medium text-foreground sm:gap-3 sm:px-5 sm:text-sm lg:px-8">
+        <span class="line-clamp-2 sm:line-clamp-1">{{ section.settings.announcement_text }}</span>
+        {% if section.settings.announcement_link != blank %}
+          <a href="{{ section.settings.announcement_link }}" class="shrink-0 rounded-full bg-brand-orange px-3 py-1 text-xs font-semibold text-primary shadow-sm transition-transform hover:scale-[1.03] inline-flex">
+            {{ section.settings.announcement_link_text }}
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  {% endif %}
+
+  <!-- ================= HEADER ================= -->
+  {% if section.settings.show_header %}
+    <header class="w-full border-b border-border/60 bg-background/80 backdrop-blur-xl sticky top-0 z-50">
+      <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 lg:h-20 lg:px-8">
+        <a href="#" class="flex items-center gap-2.5">
+          <div class="grid h-9 w-9 place-items-center rounded-full bg-primary">
+            <span class="font-display text-base font-black text-primary-foreground">W<span class="text-brand-orange">.</span></span>
+          </div>
+          <span class="font-display text-lg font-bold tracking-tight text-foreground">{{ section.settings.header_logo_text }}</span>
+        </a>
+        <nav class="hidden items-center gap-1 lg:flex">
+          {% for link in linklists[section.settings.header_menu].links %}
+            <a href="{{ link.url }}" class="rounded-full px-4 py-2 text-sm font-medium text-foreground/80 hover:bg-secondary hover:text-foreground">
+              {{ link.title }}
+            </a>
+          {% else %}
+            <a href="/pages/services" class="rounded-full px-4 py-2 text-sm font-medium text-foreground/80 hover:bg-secondary hover:text-foreground">Services</a>
+            <a href="#how" class="rounded-full px-4 py-2 text-sm font-medium text-foreground/80 hover:bg-secondary hover:text-foreground">How We Work</a>
+            <a href="#mastercourse" class="rounded-full px-4 py-2 text-sm font-medium text-foreground/80 hover:bg-secondary hover:text-foreground">Mastercourse</a>
+          {% endfor %}
+        </nav>
+        <div class="hidden items-center gap-5 lg:flex">
+          {% if section.settings.header_btn1_text != blank %}
+            <div class="relative">
+              <span aria-hidden class="absolute inset-0 translate-x-1.5 translate-y-1.5 rounded-full bg-foreground"></span>
+              <a href="{{ section.settings.header_btn1_url }}" class="relative inline-flex items-center rounded-full border-2 border-foreground bg-background px-5 py-2.5 text-sm font-semibold text-foreground transition-transform duration-150 hover:translate-x-1.5 hover:translate-y-1.5">{{ section.settings.header_btn1_text }}</a>
+            </div>
+          {% endif %}
+          {% if section.settings.header_btn2_text != blank %}
+            <div class="relative">
+              <span aria-hidden class="absolute inset-0 translate-x-1.5 translate-y-1.5 rounded-full bg-foreground"></span>
+              <a href="{{ section.settings.header_btn2_url }}" class="relative inline-flex items-center rounded-full border-2 border-foreground bg-brand-orange px-5 py-2.5 text-sm font-semibold text-foreground transition-transform duration-150 hover:translate-x-1.5 hover:translate-y-1.5">{{ section.settings.header_btn2_text }}</a>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </header>
+  {% endif %}
+
+  <!-- ================= HERO ================= -->
+  <section class="relative overflow-hidden">
+    <div class="absolute inset-0 -z-10 gradient-warm"></div>
+    <div class="absolute -top-32 left-1/2 -z-10 h-[500px] w-[800px] -translate-x-1/2 rounded-full bg-brand-orange/20 blur-3xl"></div>
+    <div class="mx-auto max-w-7xl px-4 pb-20 pt-12 sm:px-5 sm:pb-24 sm:pt-16 lg:px-8 lg:pb-32 lg:pt-24">
+      <div class="mx-auto max-w-4xl text-center fade-up">
+        {% if section.settings.hero_badge != blank %}
+          <div class="inline-flex items-center gap-2 rounded-full border border-border bg-background/60 px-3 py-1.5 text-[11px] font-medium text-foreground/70 backdrop-blur sm:px-4 sm:text-xs">
+            <span class="relative flex h-2 w-2"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-orange opacity-75"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-brand-orange"></span></span>
+            <span>{{ section.settings.hero_badge }}</span>
+          </div>
+        {% endif %}
+        <h1 class="mt-6 font-display text-[2.5rem] font-bold leading-[1.2] tracking-tight text-balance text-foreground sm:mt-7 sm:text-6xl md:text-7xl lg:text-[6.5rem] lg:leading-[1.25] hero-rotator-container">
+          <span class="grid justify-center">
+            <!-- Slide 1 -->
+            <span class="hero-rotator-slide col-start-1 row-start-1 active transition-all duration-300">
+              The #1 <span class="inline-block rounded-xl bg-brand-orange px-2 py-0.5 text-foreground shadow-[3px_3px_0_0_oklch(0.18_0.022_55)] sm:px-3 hero-orange-block">Trusted partner</span> in <span class="inline-block rounded-xl bg-brand-orange px-2 py-0.5 text-foreground shadow-[3px_3px_0_0_oklch(0.18_0.022_55)] sm:px-3 hero-orange-block">Brand Building</span>.
+            </span>
+            <!-- Slide 2 -->
+            <span class="hero-rotator-slide col-start-1 row-start-1 pointer-events-none opacity-0 transition-all duration-300">
+              The #1 <span class="inline-block rounded-xl bg-brand-orange px-2 py-0.5 text-foreground shadow-[3px_3px_0_0_oklch(0.18_0.022_55)] sm:px-3 hero-orange-block">Top-rated expert</span> in <span class="inline-block rounded-xl bg-brand-orange px-2 py-0.5 text-foreground shadow-[3px_3px_0_0_oklch(0.18_0.022_55)] sm:px-3 hero-orange-block">Global Scaling</span>.
+            </span>
+            <!-- Slide 3 -->
+            <span class="hero-rotator-slide col-start-1 row-start-1 pointer-events-none opacity-0 transition-all duration-300">
+              The #1 <span class="inline-block rounded-xl bg-brand-orange px-2 py-0.5 text-foreground shadow-[3px_3px_0_0_oklch(0.18_0.022_55)] sm:px-3 hero-orange-block">Go-to choice</span> in <span class="inline-block rounded-xl bg-brand-orange px-2 py-0.5 text-foreground shadow-[3px_3px_0_0_oklch(0.18_0.022_55)] sm:px-3 hero-orange-block">Worldwide Growth</span>.
+            </span>
+          </span>
+        </h1>
+        <p class="mx-auto mt-6 max-w-2xl text-base text-muted-foreground sm:mt-7 sm:text-lg md:text-xl">{{ section.settings.hero_subheading }}</p>
+        <div class="mt-8 flex flex-col items-center justify-center gap-5 sm:mt-9 sm:flex-row">
+          {% if section.settings.hero_btn1_text != blank %}
+            <div class="relative w-full sm:w-auto">
+              <span aria-hidden class="absolute inset-0 translate-x-1.5 translate-y-1.5 rounded-full bg-foreground"></span>
+              <a href="{{ section.settings.hero_btn1_url }}" class="relative inline-flex w-full items-center justify-center rounded-full border-2 border-foreground bg-background px-6 py-3 text-base font-semibold text-foreground transition-transform duration-150 hover:translate-x-1.5 hover:translate-y-1.5 sm:w-auto">{{ section.settings.hero_btn1_text }}</a>
+            </div>
+          {% endif %}
+          {% if section.settings.hero_btn2_text != blank %}
+            <div class="relative w-full sm:w-auto">
+              <span aria-hidden class="absolute inset-0 translate-x-1.5 translate-y-1.5 rounded-full bg-foreground"></span>
+              <a href="{{ section.settings.hero_btn2_url }}" class="relative inline-flex w-full items-center justify-center rounded-full border-2 border-foreground bg-brand-orange px-6 py-3 text-base font-semibold text-foreground transition-transform duration-150 hover:translate-x-1.5 hover:translate-y-1.5 sm:w-auto">{{ section.settings.hero_btn2_text }}</a>
+            </div>
+          {% endif %}
+        </div>
+        <div class="mt-10 flex flex-col items-center justify-center gap-3 text-sm text-muted-foreground sm:flex-row sm:gap-6">
+          <div class="flex items-center gap-1.5 text-brand-orange" id="hero-stars-landing">
+            {% for i in (1..5) %}
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            {% endfor %}
+          </div>
+          <span class="text-xs sm:text-sm">{{ section.settings.hero_rating_desc }}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MARQUEE ================= -->
+  <section class="border-y border-neutral-900 bg-black py-12 overflow-hidden">
+    <div class="mx-auto max-w-7xl px-5 lg:px-8">
+      {% if section.settings.marquee_title != blank %}
+        <p class="mb-8 text-center text-xs font-semibold uppercase tracking-[0.2em] text-neutral-400">{{ section.settings.marquee_title }}</p>
+      {% endif %}
+      <div class="relative overflow-hidden w-full">
+        <!-- Gradient masks on the sides -->
+        <div class="pointer-events-none absolute inset-y-0 left-0 z-10 w-24" style="background: linear-gradient(to right, #000000, transparent);"></div>
+        <div class="pointer-events-none absolute inset-y-0 right-0 z-10 w-24" style="background: linear-gradient(to left, #000000, transparent);"></div>
+        
+        <!-- Scrolling Track -->
+        <div class="wb-marquee-track flex gap-0 whitespace-nowrap items-center">
+          
+          <!-- Four repeated groups for seamless ultrawide loop -->
+          <div class="flex gap-0 animate-marquee shrink-0 items-center">
+            {% for i in (1..4) %}
+              {% for block in section.blocks %}
+                {% if block.type == 'platform' %}
+                  <div class="flex items-center justify-center px-8 py-2 text-neutral-400 hover:text-white shrink-0 transition-all duration-300 hover:scale-125" {{ block.shopify_attributes }}>
+                    {% render 'walbayzon-platform-svg', platform_name: block.settings.title %}
+                  </div>
+                {% endif %}
+              {% else %}
+                <!-- Fallbacks -->
+                {% assign fallbacks = "Amazon,Flipkart,Meesho,JioMart,Ajio,Noon,Myntra,Blinkit,Zepto,Alibaba,Walmart,Nykaa" | split: "," %}
+                {% for item in fallbacks %}
+                  <div class="flex items-center justify-center px-8 py-2 text-neutral-400 hover:text-white shrink-0 transition-all duration-300 hover:scale-125">
+                    {% render 'walbayzon-platform-svg', platform_name: item %}
+                  </div>
+                {% endfor %}
+              {% endfor %}
+            {% endfor %}
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= NETWORK MAP ================= -->
+  {% if section.settings.show_network_map %}
+    <section class="py-20 md:py-24 relative overflow-hidden" style="background: linear-gradient(to bottom, #fdfbf8 0%, #f7f3ed 100%);">
+      <div class="max-w-7xl mx-auto px-5">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          {% if section.settings.network_sub_title != blank %}
+            <span class="text-brand-orange font-bold text-[13px] uppercase tracking-wider bg-brand-orange/10 px-3 py-1 rounded-full">
+              {{ section.settings.network_sub_title }}
+            </span>
+          {% endif %}
+          <h2 class="font-display text-[32px] sm:text-[42px] font-extrabold text-charcoal tracking-tight mt-4 leading-tight">
+            {{ section.settings.network_title }}
+          </h2>
+          {% if section.settings.network_description != blank %}
+            <p class="text-neutral-500 mt-4 text-sm sm:text-base max-w-[650px] mx-auto">
+              {{ section.settings.network_description }}
+            </p>
+          {% endif %}
+        </div>
+
+        <div class="flex items-center justify-center overflow-x-auto w-full pb-8">
+          <div class="min-w-[1000px] w-full max-w-[1211px] h-auto overflow-hidden relative">
+            <svg width="1211" height="590" viewBox="0 0 1211 590" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+              <g opacity="0.4">
+                <line x1="50" y1="100" x2="1160" y2="100" class="network-grid-line" />
+                <line x1="50" y1="200" x2="1160" y2="200" class="network-grid-line" />
+                <line x1="50" y1="300" x2="1160" y2="300" class="network-grid-line" />
+                <line x1="50" y1="400" x2="1160" y2="400" class="network-grid-line" />
+                <line x1="50" y1="500" x2="1160" y2="500" class="network-grid-line" />
+                <line x1="200" y1="50" x2="200" y2="540" class="network-grid-line" />
+                <line x1="400" y1="50" x2="400" y2="540" class="network-grid-line" />
+                <line x1="600" y1="50" x2="600" y2="540" class="network-grid-line" />
+                <line x1="800" y1="50" x2="800" y2="540" class="network-grid-line" />
+                <line x1="1000" y1="50" x2="1000" y2="540" class="network-grid-line" />
+              </g>
+
+              <g opacity="0.9">
+                <path d="M 350,30 L 360,25 L 380,20 L 400,20 L 415,22 L 425,28 L 430,35 L 420,45 L 405,58 L 390,70 L 375,65 L 362,55 L 350,42 Z" class="network-continent" />
+                <path d="M 400,60 L 415,55 L 420,62 L 405,68 Z" class="network-continent" />
+                <path d="M 445,100 C 452,95 460,105 455,115 C 448,118 440,110 445,100 Z" class="network-continent" />
+                <path d="M 50,150 L 55,140 L 70,120 L 90,100 L 110,85 L 130,75 L 160,70 L 190,65 L 220,62 L 250,55 L 280,48 L 310,42 L 325,40 L 335,50 L 340,65 L 345,80 L 352,95 L 365,110 L 370,125 L 365,140 L 350,150 L 340,165 L 335,178 L 342,190 L 350,205 L 355,220 L 352,235 L 340,245 L 320,248 L 295,248 L 275,246 L 255,248 L 245,260 L 235,275 L 220,285 L 205,288 L 195,280 L 185,265 L 175,250 L 155,250 L 135,245 L 115,235 L 95,220 L 75,200 L 60,180 Z" class="network-continent" />
+                <path d="M 245,290 L 260,290 L 280,295 L 305,302 L 320,308 L 335,315 L 350,325 L 362,338 L 372,352 L 378,368 L 375,385 L 368,400 L 355,420 L 340,442 L 325,465 L 310,490 L 295,515 L 282,535 L 272,550 L 265,550 L 260,540 L 255,520 L 250,495 L 245,465 L 240,430 L 236,395 L 233,360 L 235,330 L 240,310 Z" class="network-continent" />
+                <path d="M 430,195 L 422,185 L 420,170 L 424,155 L 432,142 L 445,132 L 460,125 L 472,118 L 485,110 L 498,102 L 510,95 L 525,90 L 545,88 L 565,85 L 590,80 L 615,75 L 640,70 L 670,65 L 700,60 L 735,58 L 770,58 L 805,60 L 840,62 L 875,65 L 910,70 L 945,78 L 975,88 L 1000,100 L 1020,115 L 1035,135 L 1042,155 L 1040,175 L 1032,192 L 1020,208 L 1005,220 L 985,228 L 965,232 L 945,230 L 925,222 L 910,215 L 900,225 L 892,240 L 888,258 L 882,275 L 872,288 L 858,298 L 840,305 L 820,312 L 800,322 L 780,332 L 762,340 L 748,335 L 738,342 L 730,355 L 722,342 L 712,335 L 698,340 L 685,332 L 670,322 L 650,312 L 632,305 L 615,298 L 595,292 L 575,290 L 555,290 L 535,292 L 515,290 L 495,282 L 478,270 L 462,255 L 448,238 L 438,218 Z" class="network-continent" />
+                <path d="M 1030,150 Q 1045,170 1025,200 Q 1018,180 1030,150 Z" class="network-continent" />
+                <path d="M 460,280 L 480,272 L 510,268 L 540,268 L 570,272 L 590,282 L 605,295 L 618,310 L 625,330 L 628,350 L 625,370 L 618,390 L 608,410 L 595,432 L 580,455 L 565,480 L 550,505 L 538,525 L 532,530 L 526,525 L 522,510 L 516,490 L 510,465 L 502,440 L 492,415 L 480,390 L 468,368 L 455,348 L 448,328 L 448,310 L 452,292 Z" class="network-continent" />
+                <path d="M 620,430 L 630,420 L 640,440 L 630,465 L 618,455 Z" class="network-continent" />
+                <path d="M 890,415 L 910,408 L 935,405 L 960,408 L 980,415 L 995,425 L 1010,438 L 1018,455 L 1015,472 L 1008,490 L 995,505 L 975,515 L 950,518 L 925,515 L 905,505 L 890,490 L 880,470 L 875,450 L 880,430 Z" class="network-continent" />
+              </g>
+
+              {%- assign center_x = 730 -%}
+              {%- assign center_y = 300 -%}
+              {%- assign left_x = "810,850,830,800,770,690,670,700" | split: "," -%}
+              {%- assign left_y = "205,250,310,345,200,215,290,350" | split: "," -%}
+              {%- assign right_x = "230,150,490,280,460,960,620,950" | split: "," -%}
+              {%- assign right_y = "170,120,120,210,165,130,250,450" | split: "," -%}
+
+              {%- assign default_clients = "Crocon,Adda,Adil Quadri,Plix,Kasutam,Mars Exports,Folello,Himalibuti" | split: "," -%}
+              {%- assign default_marketplaces = "Walmart,Amazon US,Shopify,eBay US,Etsy,Alibaba,Amazon UAE,eBay AU" | split: "," -%}
+              {%- assign default_marketplaces_svg = "walmart,amazon,shopify,ebay,etsy,alibaba,amazon,ebay" | split: "," -%}
+
+              {%- for i in (0..7) -%}
+                {%- assign x = left_x[i] | plus: 0 -%}
+                {%- assign y = left_y[i] | plus: 0 -%}
+                {%- assign line_path = "M " | append: x | append: " " | append: y | append: " L " | append: center_x | append: " " | append: center_y -%}
+                {%- assign delay_index = i | modulo: 4 -%}
+                <g>
+                  <path class="animate-width" d="{{ line_path }}" stroke="url(#paint0_linear_full)" stroke-width="2" stroke-linecap="round" />
+                  <path class="signal-line delay-wave-{{ delay_index }}" d="{{ line_path }}" stroke="url(#paint0_linear_full)" stroke-width="3.5" stroke-linecap="round" />
+                </g>
+              {%- endfor -%}
+
+              {%- for i in (0..7) -%}
+                {%- assign x = right_x[i] | plus: 0 -%}
+                {%- assign y = right_y[i] | plus: 0 -%}
+                {%- assign ctrl_x = center_x | plus: x | divided_by: 2 -%}
+                {%- if center_y < y -%}
+                  {%- assign ctrl_y = center_y | minus: 60 -%}
+                {%- else -%}
+                  {%- assign ctrl_y = y | minus: 60 -%}
+                {%- endif -%}
+                {%- assign line_path = "M " | append: center_x | append: " " | append: center_y | append: " Q " | append: ctrl_x | append: " " | append: ctrl_y | append: " " | append: x | append: " " | append: y -%}
+                {%- assign delay_index = i | plus: 2 | modulo: 4 -%}
+                <g>
+                  <path class="animate-width" d="{{ line_path }}" stroke="url(#paint1_linear_full)" stroke-width="2" stroke-linecap="round" />
+                  <path class="signal-line delay-wave-{{ delay_index }}" d="{{ line_path }}" stroke="url(#paint1_linear_full)" stroke-width="3.5" stroke-linecap="round" />
+                </g>
+              {%- endfor -%}
+
+              <!-- Center node -->
+              <g transform="translate({{ center_x }}, {{ center_y }})">
+                <g class="network-node center-node">
+                  {%- if section.settings.network_center_logo != blank -%}
+                    <rect x="-70" y="-55" width="140" height="110" rx="20" fill="#ffffff" stroke="#e8e0d7" stroke-width="2.5" />
+                    <image href="{{ section.settings.network_center_logo | image_url: width: 200 }}" x="-55" y="-40" height="80" width="110" preserveAspectRatio="xMidYMid meet" />
+                  {%- else -%}
+                    <rect x="-65" y="-50" width="130" height="100" rx="20" fill="#26180f" stroke="#fc9f30" stroke-width="2.5" />
+                    <text x="0" y="10" text-anchor="middle" fill="#ffffff" font-family="Satoshi, sans-serif" font-weight="900" font-size="34" letter-spacing="-0.04em">W<tspan fill="#fc9f30">.</tspan></text>
+                    <text x="0" y="32" text-anchor="middle" fill="#fdfbf8" font-family="Satoshi, sans-serif" font-weight="700" font-size="9" letter-spacing="0.1em" opacity="0.75" class="uppercase">ENGINE</text>
+                  {%- endif -%}
+                </g>
+              </g>
+
+              <!-- Left nodes -->
+              {%- for i in (0..7) -%}
+                {%- assign x = left_x[i] | plus: 0 -%}
+                {%- assign y = left_y[i] | plus: 0 -%}
+                {%- assign name = default_clients[i] -%}
+                <g transform="translate({{ x }}, {{ y }})">
+                  <g class="network-node">
+                    <circle r="26" fill="#ffffff" stroke="#e8e0d7" stroke-width="1.5" class="node-bg" />
+                    <circle r="16" fill="#fc9f30" fill-opacity="0.1" />
+                    <text x="0" y="4" text-anchor="middle" fill="#26180f" font-family="Satoshi, sans-serif" font-weight="800" font-size="12" class="select-none">{{ name | slice: 0, 1 | upcase }}</text>
+                    <text x="0" y="44" text-anchor="middle" fill="#190f08" font-size="9" font-weight="800" class="node-label font-outfit uppercase tracking-wider select-none">
+                      {{ name }}
+                    </text>
+                  </g>
+                </g>
+              {%- endfor -%}
+
+              <!-- Right nodes -->
+              {%- for i in (0..7) -%}
+                {%- assign x = right_x[i] | plus: 0 -%}
+                {%- assign y = right_y[i] | plus: 0 -%}
+                {%- assign name = default_marketplaces[i] -%}
+                {%- assign svg_name = default_marketplaces_svg[i] -%}
+                <g transform="translate({{ x }}, {{ y }})">
+                  <g class="network-node">
+                    <circle r="26" fill="#ffffff" stroke="#e8e0d7" stroke-width="1.5" class="node-bg" />
+                    <foreignObject x="-18" y="-18" width="36" height="36" requiredExtensions="http://www.w3.org/1999/xhtml">
+                      <div xmlns="http://www.w3.org/1999/xhtml" class="w-full h-full flex items-center justify-center text-primary">
+                        {% render 'walbayzon-platform-svg', platform_name: svg_name %}
+                      </div>
+                    </foreignObject>
+                    <text x="0" y="44" text-anchor="middle" fill="#190f08" font-size="9" font-weight="800" class="node-label font-outfit uppercase tracking-wider select-none">
+                      {{ name }}
+                    </text>
+                  </g>
+                </g>
+              {%- endfor -%}
+
+              <defs>
+                <linearGradient id="paint0_linear_full" x1="0" y1="0" x2="1" y2="1">
+                  <stop stop-color="#fc9f30"></stop>
+                  <stop offset="1" stop-color="#26180f"></stop>
+                </linearGradient>
+                <linearGradient id="paint1_linear_full" x1="0" y1="0" x2="1" y2="1">
+                  <stop stop-color="#26180f"></stop>
+                  <stop offset="1" stop-color="#fc9f30"></stop>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+  {% endif %}
+
+  <!-- ================= SERVICES ================= -->
+  <section id="services" class="relative py-16 sm:py-24 lg:py-32">
+    <div class="mx-auto max-w-7xl px-4 sm:px-5 lg:px-8">
+      <div class="grid items-end gap-6 lg:grid-cols-[1fr_auto] lg:gap-8">
+        <div>
+          <p class="text-xs font-medium uppercase tracking-[0.2em] text-brand-orange sm:text-sm">{{ section.settings.services_sub }}</p>
+          <h2 class="mt-4 max-w-3xl font-display text-3xl font-bold leading-[1.1] tracking-tight text-balance sm:text-4xl md:text-5xl lg:text-6xl text-foreground">{{ section.settings.services_title }}</h2>
+        </div>
+      </div>
+      
+      {% assign service_count = 0 %}
+      {% for block in section.blocks %}
+        {% if block.type == 'service' %}
+          {% assign service_count = service_count | plus: 1 %}
+        {% endif %}
+      {% endfor %}
+
+      <div class="mt-12 grid gap-px overflow-hidden rounded-3xl border border-border bg-border sm:mt-16 sm:grid-cols-2 lg:grid-cols-3">
+        {% if service_count > 0 %}
+          {% for block in section.blocks %}
+            {% if block.type == 'service' %}
+              <div class="group relative bg-card p-6 transition-colors hover:bg-secondary sm:p-8" {{ block.shopify_attributes }}>
+                <div class="flex items-start justify-between">
+                  <div class="grid h-12 w-12 place-items-center rounded-2xl bg-primary text-primary-foreground group-hover:bg-brand-orange group-hover:text-primary">
+                    {% case block.settings.emoji %}
+                      {% when '🛍️' or 'shopping-bag' %}
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                      {% when '📈' or 'trending-up' %}
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+                      {% when '🌐' or 'globe' %}
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/></svg>
+                      {% when '✨' or 'sparkles' %}
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+                      {% when '📊' or 'bar-chart' %}
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><line x1="12" x2="12" y1="20" y2="10"/><line x1="18" x2="18" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="16"/></svg>
+                      {% when '🚀' or 'rocket' %}
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09Z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2Z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
+                      {% else %}
+                        <span class="text-xl">{{ block.settings.emoji }}</span>
+                    {% endcase %}
+                  </div>
+                  <span class="font-display text-xs font-bold tracking-wider text-muted-foreground">{{ block.settings.tag }}</span>
+                </div>
+                <h3 class="mt-6 font-display text-xl font-bold tracking-tight sm:mt-8 sm:text-2xl text-foreground">{{ block.settings.title }}</h3>
+                <p class="mt-3 text-sm leading-relaxed text-muted-foreground">{{ block.settings.description }}</p>
+                <div class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-foreground">
+                  Learn more
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                </div>
+              </div>
+            {% endif %}
+          {% endfor %}
+        {% else %}
+          <!-- Default Fallback Cards if no blocks are defined -->
+          
+          <!-- Card 1 -->
+          <div class="group relative bg-card p-6 transition-colors hover:bg-secondary sm:p-8">
+            <div class="flex items-start justify-between">
+              <div class="grid h-12 w-12 place-items-center rounded-2xl bg-primary text-primary-foreground group-hover:bg-brand-orange group-hover:text-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              </div>
+              <span class="font-display text-xs font-bold tracking-wider text-muted-foreground">01</span>
+            </div>
+            <h3 class="mt-6 font-display text-xl font-bold tracking-tight sm:mt-8 sm:text-2xl text-foreground">Marketplace Launch</h3>
+            <p class="mt-3 text-sm leading-relaxed text-muted-foreground">From listing to launch — we set up your storefront on every major marketplace with conversion-first creative.</p>
+            <div class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-foreground">Learn more <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="group relative bg-card p-6 transition-colors hover:bg-secondary sm:p-8">
+            <div class="flex items-start justify-between">
+              <div class="grid h-12 w-12 place-items-center rounded-2xl bg-primary text-primary-foreground group-hover:bg-brand-orange group-hover:text-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+              </div>
+              <span class="font-display text-xs font-bold tracking-wider text-muted-foreground">02</span>
+            </div>
+            <h3 class="mt-6 font-display text-xl font-bold tracking-tight sm:mt-8 sm:text-2xl text-foreground">Performance Ads</h3>
+            <p class="mt-3 text-sm leading-relaxed text-muted-foreground">Sponsored Products, Brands & Display campaigns engineered to lower ACoS and compound revenue month over month.</p>
+            <div class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-foreground">Learn more <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="group relative bg-card p-6 transition-colors hover:bg-secondary sm:p-8">
+            <div class="flex items-start justify-between">
+              <div class="grid h-12 w-12 place-items-center rounded-2xl bg-primary text-primary-foreground group-hover:bg-brand-orange group-hover:text-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/></svg>
+              </div>
+              <span class="font-display text-xs font-bold tracking-wider text-muted-foreground">03</span>
+            </div>
+            <h3 class="mt-6 font-display text-xl font-bold tracking-tight sm:mt-8 sm:text-2xl text-foreground">Global Expansion</h3>
+            <p class="mt-3 text-sm leading-relaxed text-muted-foreground">Take your brand to Amazon US, UAE, KSA and beyond with localized creative, compliance and logistics.</p>
+            <div class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-foreground">Learn more <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="group relative bg-card p-6 transition-colors hover:bg-secondary sm:p-8">
+            <div class="flex items-start justify-between">
+              <div class="grid h-12 w-12 place-items-center rounded-2xl bg-primary text-primary-foreground group-hover:bg-brand-orange group-hover:text-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+              </div>
+              <span class="font-display text-xs font-bold tracking-wider text-muted-foreground">04</span>
+            </div>
+            <h3 class="mt-6 font-display text-xl font-bold tracking-tight sm:mt-8 sm:text-2xl text-foreground">Brand & Creative</h3>
+            <p class="mt-3 text-sm leading-relaxed text-muted-foreground">A+ Content, Storefronts, lifestyle photography and video that makes shoppers stop scrolling.</p>
+            <div class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-foreground">Learn more <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></div>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="group relative bg-card p-6 transition-colors hover:bg-secondary sm:p-8">
+            <div class="flex items-start justify-between">
+              <div class="grid h-12 w-12 place-items-center rounded-2xl bg-primary text-primary-foreground group-hover:bg-brand-orange group-hover:text-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><line x1="12" x2="12" y1="20" y2="10"/><line x1="18" x2="18" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="16"/></svg>
+              </div>
+              <span class="font-display text-xs font-bold tracking-wider text-muted-foreground">05</span>
+            </div>
+            <h3 class="mt-6 font-display text-xl font-bold tracking-tight sm:mt-8 sm:text-2xl text-foreground">Analytics & Insights</h3>
+            <p class="mt-3 text-sm leading-relaxed text-muted-foreground">Custom dashboards that turn marketplace chaos into clear, weekly decisions for your team.</p>
+            <div class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-foreground">Learn more <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></div>
+          </div>
+
+          <!-- Card 6 -->
+          <div class="group relative bg-card p-6 transition-colors hover:bg-secondary sm:p-8">
+            <div class="flex items-start justify-between">
+              <div class="grid h-12 w-12 place-items-center rounded-2xl bg-primary text-primary-foreground group-hover:bg-brand-orange group-hover:text-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09Z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2Z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
+              </div>
+              <span class="font-display text-xs font-bold tracking-wider text-muted-foreground">06</span>
+            </div>
+            <h3 class="mt-6 font-display text-xl font-bold tracking-tight sm:mt-8 sm:text-2xl text-foreground">Quick Commerce</h3>
+            <p class="mt-3 text-sm leading-relaxed text-muted-foreground">Win the 10-minute shelf on Blinkit, Zepto & Instamart with assortment and pricing strategy.</p>
+            <div class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-foreground">Learn more <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></div>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STATS ================= -->
+  <section class="px-4 sm:px-5 lg:px-8">
+    <div class="mx-auto max-w-7xl overflow-hidden rounded-[1.5rem] gradient-coffee p-6 text-primary-foreground sm:rounded-[2rem] sm:p-10 lg:p-16">
+      <div class="grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+        <div>
+          <p class="text-xs font-medium uppercase tracking-[0.2em] text-brand-orange sm:text-sm">{{ section.settings.stats_sub }}</p>
+          <h2 class="mt-4 font-display text-3xl font-bold leading-[1.05] tracking-tight text-balance sm:text-4xl md:text-5xl">{{ section.settings.stats_title }}</h2>
+          <p class="mt-5 max-w-md text-sm text-primary-foreground/70 sm:text-base">{{ section.settings.stats_desc }}</p>
+        </div>
+        <div class="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-primary-foreground/10">
+          {% for block in section.blocks %}
+            {% if block.type == 'stat' %}
+              <div class="bg-[#26180f] p-4 sm:p-6 lg:p-8">
+                <div class="font-display text-2xl font-bold tracking-tight text-brand-orange sm:text-4xl lg:text-5xl">{{ block.settings.value }}</div>
+                <div class="mt-2 text-xs text-primary-foreground/70 sm:text-sm">{{ block.settings.label }}</div>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROCESS ================= -->
+  <section id="how" class="py-16 sm:py-24 lg:py-32">
+    <div class="mx-auto max-w-7xl px-4 sm:px-5 lg:px-8">
+      <div class="mx-auto max-w-3xl text-center">
+        <p class="text-xs font-medium uppercase tracking-[0.2em] text-brand-orange sm:text-sm">{{ section.settings.process_sub }}</p>
+        <h2 class="mt-4 font-display text-3xl font-bold leading-[1.1] tracking-tight text-balance sm:text-4xl md:text-5xl lg:text-6xl text-foreground">{{ section.settings.process_title }}</h2>
+      </div>
+      <div class="mt-12 grid gap-5 sm:mt-16 sm:grid-cols-2 lg:grid-cols-4">
+        {% for block in section.blocks %}
+          {% if block.type == 'step' %}
+            <div class="relative rounded-3xl border border-border bg-card p-6 transition-all hover:-translate-y-1 hover:border-brand-orange hover:shadow-2xl sm:p-7">
+              <div class="flex items-center justify-between">
+                <span class="font-display text-4xl font-black text-brand-orange sm:text-5xl">{{ block.settings.number }}</span>
+                {% unless forloop.last %}
+                  <span class="rotate-45 text-muted-foreground">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                  </span>
+                {% endunless %}
+              </div>
+              <h3 class="mt-5 font-display text-xl font-bold tracking-tight text-foreground">{{ block.settings.title }}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted-foreground">{{ block.settings.desc }}</p>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TESTIMONIALS ================= -->
+  <section class="bg-secondary/60 py-16 sm:py-24 lg:py-32">
+    <div class="mx-auto max-w-7xl px-4 sm:px-5 lg:px-8">
+      <div>
+        <p class="text-xs font-medium uppercase tracking-[0.2em] text-brand-orange sm:text-sm">{{ section.settings.testimonials_sub }}</p>
+        <h2 class="mt-4 max-w-2xl font-display text-3xl font-bold leading-[1.1] tracking-tight text-balance sm:text-4xl md:text-5xl lg:text-6xl text-foreground">{{ section.settings.testimonials_title }}</h2>
+      </div>
+      <div class="mt-12 grid gap-5 sm:mt-16 md:grid-cols-2 lg:grid-cols-3">
+        {% for block in section.blocks %}
+          {% if block.type == 'testimonial' %}
+            <figure class="flex flex-col justify-between rounded-3xl border border-border bg-card p-6 sm:p-8">
+              <div>
+                <span class="text-brand-orange">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="28" height="28"><path d="M3 21c3 0 7-1 7-8V5H3v9h4"/><path d="M14 21c3 0 7-1 7-8V5h-7v9h4"/></svg>
+                </span>
+                <blockquote class="mt-5 text-base leading-relaxed text-foreground text-balance sm:text-lg">"{{ block.settings.quote }}"</blockquote>
+              </div>
+              <figcaption class="mt-8 flex items-center justify-between border-t border-border pt-5">
+                <div>
+                  <div class="font-display text-sm font-bold text-foreground">{{ block.settings.author }}</div>
+                  <div class="text-xs text-muted-foreground">{{ block.settings.role }}</div>
+                </div>
+                <div class="flex gap-0.5 text-brand-orange">
+                  {% for i in (1..block.settings.stars) %}
+                    <span class="inline-flex"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+                  {% endfor %}
+                </div>
+              </figcaption>
+            </figure>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MASTERCOURSE ================= -->
+  <section id="mastercourse" class="px-4 pb-16 sm:px-5 sm:pb-24 lg:px-8 lg:pb-32">
+    <div class="mx-auto grid max-w-7xl overflow-hidden rounded-[1.5rem] border border-border bg-card sm:rounded-[2rem] lg:grid-cols-[1.1fr_1fr]">
+      <div class="p-6 sm:p-10 lg:p-16">
+        <p class="text-xs font-medium uppercase tracking-[0.2em] text-brand-orange sm:text-sm">{{ section.settings.course_sub }}</p>
+        <h2 class="mt-4 font-display text-3xl font-bold leading-[1.1] tracking-tight text-balance sm:text-4xl md:text-5xl text-foreground">{{ section.settings.course_title }}</h2>
+        <p class="mt-5 max-w-md text-sm text-muted-foreground sm:text-base">{{ section.settings.course_desc }}</p>
+        <ul class="mt-8 space-y-3">
+          {% if section.settings.course_perk1 != blank %}
+            <li class="flex items-start gap-3 text-sm text-foreground">
+              <span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand-orange text-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" width="12" height="12"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              {{ section.settings.course_perk1 }}
+            </li>
+          {% endif %}
+          {% if section.settings.course_perk2 != blank %}
+            <li class="flex items-start gap-3 text-sm text-foreground">
+              <span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand-orange text-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" width="12" height="12"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              {{ section.settings.course_perk2 }}
+            </li>
+          {% endif %}
+          {% if section.settings.course_perk3 != blank %}
+            <li class="flex items-start gap-3 text-sm text-foreground">
+              <span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand-orange text-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" width="12" height="12"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              {{ section.settings.course_perk3 }}
+            </li>
+          {% endif %}
+          {% if section.settings.course_perk4 != blank %}
+            <li class="flex items-start gap-3 text-sm text-foreground">
+              <span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand-orange text-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" width="12" height="12"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              {{ section.settings.course_perk4 }}
+            </li>
+          {% endif %}
+        </ul>
+        {% if section.settings.course_btn_text != blank %}
+          <a href="{{ section.settings.course_btn_url }}" class="mt-8 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground transition-all hover:shadow-xl sm:mt-10">
+            {{ section.settings.course_btn_text }}
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+          </a>
+        {% endif %}
+      </div>
+      <div class="relative gradient-orange p-6 sm:p-10 lg:p-16">
+        <div class="absolute right-4 top-4 rounded-full bg-primary px-3 py-1 text-[11px] font-semibold text-primary-foreground sm:right-6 sm:top-6 sm:text-xs">{{ section.settings.course_card_badge }}</div>
+        <div class="flex h-full flex-col justify-between gap-8 sm:gap-10">
+          <div>
+            <div class="font-display text-6xl font-black leading-none text-primary sm:text-7xl lg:text-8xl">{{ section.settings.course_card_duration }}<span>{{ section.settings.course_card_duration_unit }}</span></div>
+            <p class="mt-4 max-w-xs text-sm font-medium text-primary/80 sm:text-base">{{ section.settings.course_card_duration_lbl }}</p>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="rounded-2xl bg-primary/10 p-4 backdrop-blur sm:p-5">
+              <div class="font-display text-xl font-bold text-primary sm:text-2xl">{{ section.settings.course_stat1_val }}</div>
+              <div class="text-xs text-primary/70">{{ section.settings.course_stat1_lbl }}</div>
+            </div>
+            <div class="rounded-2xl bg-primary/10 p-4 backdrop-blur sm:p-5">
+              <div class="font-display text-xl font-bold text-primary sm:text-2xl">{{ section.settings.course_stat2_val }}</div>
+              <div class="text-xs text-primary/70">{{ section.settings.course_stat2_lbl }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  {% if section.settings.show_footer %}
+    <footer class="relative overflow-hidden gradient-coffee text-primary-foreground">
+      <div class="mx-auto max-w-7xl px-4 pt-12 sm:px-5 sm:pt-16 lg:px-8 lg:pt-24 select-none pointer-events-none" style="container-type:inline-size">
+        <div class="w-full whitespace-nowrap font-display font-bold leading-[0.75] select-none"
+             style="font-size:17cqw;
+                    letter-spacing:-0.06em;
+                    text-align:justify;
+                    padding-left:8%;
+                    color:#ffffff;
+                    opacity:0.18;
+                    -webkit-mask-image: linear-gradient(0deg, rgba(0,0,0,0) 0%, rgb(0,0,0) 100%);
+                    mask-image: linear-gradient(0deg, rgba(0,0,0,0) 0%, rgb(0,0,0) 100%);">{{ section.settings.footer_bg_text }}</div>
+      </div>
+      <div class="mx-auto max-w-7xl px-4 pb-12 pt-8 sm:px-5 sm:pb-16 lg:px-8">
+        <div class="grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-20">
+          <div>
+            <p class="text-sm font-medium uppercase tracking-[0.2em] text-brand-orange">{{ section.settings.footer_cta_sub }}</p>
+            <h2 class="mt-6 font-display text-3xl font-bold leading-[1.05] tracking-tight text-balance sm:text-4xl md:text-5xl lg:text-6xl">{{ section.settings.footer_cta_title }}</h2>
+            <p class="mt-6 max-w-xl text-base text-primary-foreground/70 sm:text-lg">{{ section.settings.footer_cta_desc }}</p>
+          </div>
+          <div class="flex flex-col justify-end gap-4">
+            {% if section.settings.footer_btn1_text != blank %}
+              <a href="{{ section.settings.footer_btn1_url }}" class="group inline-flex items-center justify-between gap-3 rounded-full bg-brand-orange px-5 py-3 text-sm font-semibold text-primary transition-all hover:bg-brand-orange-soft">
+                <span>{{ section.settings.footer_btn1_text }}</span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+              </a>
+            {% endif %}
+            {% if section.settings.footer_btn2_text != blank %}
+              <a href="{{ section.settings.footer_btn2_url }}" class="group inline-flex items-center justify-between gap-3 rounded-full border border-primary-foreground/20 px-5 py-3 text-sm font-medium text-primary-foreground transition-all hover:border-brand-orange hover:text-brand-orange">
+                <span class="flex min-w-0 items-center gap-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-10 5L2 7"/></svg>
+                  <span class="truncate">{{ section.settings.footer_btn2_text }}</span>
+                </span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+              </a>
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="mt-20 grid gap-12 border-t border-primary-foreground/35 pt-16 md:grid-cols-2 lg:grid-cols-5">
+          <div class="lg:col-span-2">
+            <div class="flex items-center gap-2.5">
+              <div class="grid h-10 w-10 place-items-center rounded-full bg-brand-orange"><span class="font-display text-base font-black text-primary">W.</span></div>
+              <span class="font-display text-xl font-bold tracking-tight">{{ section.settings.footer_logo_text }}</span>
+            </div>
+            <p class="mt-6 max-w-sm text-sm leading-relaxed text-primary-foreground/65">{{ section.settings.footer_logo_desc }}</p>
+          </div>
+          {% for block in section.blocks %}
+            {% if block.type == 'footer_menu' %}
+              <div>
+                <h4 class="text-sm font-semibold uppercase tracking-[0.15em] text-brand-orange">{{ block.settings.title }}</h4>
+                <ul class="mt-5 space-y-3">
+                  {% for link in linklists[block.settings.menu].links %}
+                    <li><a href="{{ link.url }}" class="text-sm text-primary-foreground/70 hover:text-brand-orange">{{ link.title }}</a></li>
+                  {% endfor %}
+                </ul>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+
+        <div class="mt-16 flex flex-col items-start justify-between gap-4 border-t border-primary-foreground/35 pt-8 sm:flex-row sm:items-center">
+          <p class="text-xs text-primary-foreground/50">&copy; {{ "now" | date: "%Y" }} {{ section.settings.footer_logo_text }}. Crafted with care.</p>
+        </div>
+      </div>
+    </footer>
+  {% endif %}
+
+</div>
+
+<script>
+  (function() {
+    const initRotators = () => {
+      const containers = document.querySelectorAll('.hero-rotator-container');
+      containers.forEach((container) => {
+        const slides = container.querySelectorAll('.hero-rotator-slide');
+        if (slides.length === 0) return;
+        
+        if (container.heroRotatorInterval) {
+          clearInterval(container.heroRotatorInterval);
+        }
+        
+        let currentIndex = 0;
+        slides.forEach((slide, idx) => {
+          if (idx === 0) {
+            slide.classList.add('active');
+            slide.classList.remove('opacity-0', 'pointer-events-none');
+          } else {
+            slide.classList.remove('active');
+            slide.classList.add('opacity-0', 'pointer-events-none');
+          }
+        });
+        
+        container.heroRotatorInterval = setInterval(() => {
+          const currentSlide = slides[currentIndex];
+          if (currentSlide) {
+            currentSlide.classList.remove('active');
+            currentSlide.classList.add('opacity-0', 'pointer-events-none');
+          }
+          
+          currentIndex = (currentIndex + 1) % slides.length;
+          
+          const nextSlide = slides[currentIndex];
+          if (nextSlide) {
+            nextSlide.classList.add('active');
+            nextSlide.classList.remove('opacity-0', 'pointer-events-none');
+          }
+        }, 4500);
+      });
+    };
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initRotators);
+    } else {
+      initRotators();
+    }
+
+    document.addEventListener('shopify:section:load', (e) => {
+      if (e.target.querySelector('.hero-rotator-slide')) {
+        initRotators();
+      }
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Walbayzon Full Landing",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Announcement Bar Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_announcement",
+      "label": "Show Announcement Bar",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "announcement_text",
+      "label": "Announcement Text",
+      "default": "🚀 New: Walbayzon now scales D2C brands on Amazon US, UAE & KSA — with AI-powered listing & ads automation."
+    },
+    {
+      "type": "text",
+      "id": "announcement_link_text",
+      "label": "Announcement Link Text",
+      "default": "See What's New"
+    },
+    {
+      "type": "url",
+      "id": "announcement_link",
+      "label": "Announcement Link URL"
+    },
+    {
+      "type": "header",
+      "content": "Header Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_header",
+      "label": "Show Header",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "header_logo_text",
+      "label": "Logo Text",
+      "default": "Walbayzon"
+    },
+    {
+      "type": "link_list",
+      "id": "header_menu",
+      "label": "Header Menu Link List"
+    },
+    {
+      "type": "text",
+      "id": "header_btn1_text",
+      "label": "Header Button 1 Text",
+      "default": "Sign In"
+    },
+    {
+      "type": "url",
+      "id": "header_btn1_url",
+      "label": "Header Button 1 URL"
+    },
+    {
+      "type": "text",
+      "id": "header_btn2_text",
+      "label": "Header Button 2 Text",
+      "default": "Let's Connect"
+    },
+    {
+      "type": "url",
+      "id": "header_btn2_url",
+      "label": "Header Button 2 URL"
+    },
+    {
+      "type": "header",
+      "content": "Hero Section Settings"
+    },
+    {
+      "type": "text",
+      "id": "hero_badge",
+      "label": "Hero Badge Text",
+      "default": "Trusted by 100+ category-leading brands"
+    },
+    {
+      "type": "html",
+      "id": "hero_headline",
+      "label": "Hero Headline HTML",
+      "default": "The <span class=\"inline-block rounded-xl bg-brand-orange px-2 py-0.5 text-foreground shadow-[3px_3px_0_0_oklch(0.18_0.022_55)] sm:px-3\">#1 Trusted</span> partner in <span class=\"inline-block rounded-xl bg-brand-orange px-2 py-0.5 text-foreground shadow-[3px_3px_0_0_oklch(0.18_0.022_55)] sm:px-3\">Brand Building</span>"
+    },
+    {
+      "type": "textarea",
+      "id": "hero_subheading",
+      "label": "Hero Subheading",
+      "default": "Scale your business globally with Walbayzon — the marketplace growth partner behind India's most ambitious D2C brands."
+    },
+    {
+      "type": "text",
+      "id": "hero_btn1_text",
+      "label": "Hero Button 1 Text",
+      "default": "Get Started"
+    },
+    {
+      "type": "url",
+      "id": "hero_btn1_url",
+      "label": "Hero Button 1 Link"
+    },
+    {
+      "type": "text",
+      "id": "hero_btn2_text",
+      "label": "Hero Button 2 Text",
+      "default": "See Our Services"
+    },
+    {
+      "type": "url",
+      "id": "hero_btn2_url",
+      "label": "Hero Button 2 Link"
+    },
+    {
+      "type": "text",
+      "id": "hero_rating_desc",
+      "label": "Hero Rating Text",
+      "default": "Rated 4.9 by founders across 12+ categories"
+    },
+    {
+      "type": "header",
+      "content": "Platform Marquee Settings"
+    },
+    {
+      "type": "text",
+      "id": "marquee_title",
+      "label": "Marquee Title",
+      "default": "Platforms we dominate"
+    },
+    {
+      "type": "header",
+      "content": "Network Map Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_network_map",
+      "label": "Show Network Map",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "network_sub_title",
+      "label": "Network Map Sub Title",
+      "default": "Multi-Channel Integration"
+    },
+    {
+      "type": "text",
+      "id": "network_title",
+      "label": "Network Map Title",
+      "default": "Connecting Indian Brands to Global Marketplaces"
+    },
+    {
+      "type": "textarea",
+      "id": "network_description",
+      "label": "Network Map Description",
+      "default": "We seamlessly connect your DTC store and supply chains to the world's leading e-commerce channels. Our operational engine manages listing compliance, warehouse logistics, and ad optimization."
+    },
+    {
+      "type": "image_picker",
+      "id": "network_center_logo",
+      "label": "Center Engine Logo (Optional)"
+    },
+    {
+      "type": "header",
+      "content": "Services Settings"
+    },
+    {
+      "type": "text",
+      "id": "services_sub",
+      "label": "Services Sub Title",
+      "default": "— What we do"
+    },
+    {
+      "type": "text",
+      "id": "services_title",
+      "label": "Services Section Title",
+      "default": "Every lever a modern brand needs to win the marketplace."
+    },
+    {
+      "type": "header",
+      "content": "Stats Settings"
+    },
+    {
+      "type": "text",
+      "id": "stats_sub",
+      "label": "Stats Sub Title",
+      "default": "— Numbers we love"
+    },
+    {
+      "type": "text",
+      "id": "stats_title",
+      "label": "Stats Section Title",
+      "default": "Results that compound, quarter after quarter."
+    },
+    {
+      "type": "textarea",
+      "id": "stats_desc",
+      "label": "Stats Description",
+      "default": "We measure success the same way you do — in profit, market share and durable brand equity."
+    },
+    {
+      "type": "header",
+      "content": "Process/How We Work Settings"
+    },
+    {
+      "type": "text",
+      "id": "process_sub",
+      "label": "Process Sub Title",
+      "default": "— How we work"
+    },
+    {
+      "type": "text",
+      "id": "process_title",
+      "label": "Process Section Title",
+      "default": "A simple, four-step path to category leadership."
+    },
+    {
+      "type": "header",
+      "content": "Testimonials Settings"
+    },
+    {
+      "type": "text",
+      "id": "testimonials_sub",
+      "label": "Testimonials Sub Title",
+      "default": "— Founders on Walbayzon"
+    },
+    {
+      "type": "text",
+      "id": "testimonials_title",
+      "label": "Testimonials Section Title",
+      "default": "The team founders trust to own their growth."
+    },
+    {
+      "type": "header",
+      "content": "Mastercourse Settings"
+    },
+    {
+      "type": "text",
+      "id": "course_sub",
+      "label": "Course Sub Title",
+      "default": "— Mastercourse"
+    },
+    {
+      "type": "text",
+      "id": "course_title",
+      "label": "Course Section Title",
+      "default": "Learn the playbook we use to scale brands to ₹100Cr."
+    },
+    {
+      "type": "textarea",
+      "id": "course_desc",
+      "label": "Course Description",
+      "default": "A no-fluff cohort program for founders and operators ready to take marketplace growth seriously."
+    },
+    {
+      "type": "text",
+      "id": "course_perk1",
+      "label": "Course Perk 1",
+      "default": "12 weeks of live, founder-led sessions"
+    },
+    {
+      "type": "text",
+      "id": "course_perk2",
+      "label": "Course Perk 2",
+      "default": "Frameworks used by 100+ scaling brands"
+    },
+    {
+      "type": "text",
+      "id": "course_perk3",
+      "label": "Course Perk 3",
+      "default": "Private Slack with the Walbayzon pod"
+    },
+    {
+      "type": "text",
+      "id": "course_perk4",
+      "label": "Course Perk 4",
+      "default": "Lifetime access to recordings & templates"
+    },
+    {
+      "type": "text",
+      "id": "course_btn_text",
+      "label": "Course CTA Button Text",
+      "default": "Apply for the next cohort"
+    },
+    {
+      "type": "url",
+      "id": "course_btn_url",
+      "label": "Course CTA Button Link"
+    },
+    {
+      "type": "text",
+      "id": "course_card_badge",
+      "label": "Course Card Badge",
+      "default": "Cohort 07 — March"
+    },
+    {
+      "type": "text",
+      "id": "course_card_duration",
+      "label": "Course Duration Number",
+      "default": "12"
+    },
+    {
+      "type": "text",
+      "id": "course_card_duration_unit",
+      "label": "Course Duration Unit",
+      "default": "wk"
+    },
+    {
+      "type": "text",
+      "id": "course_card_duration_lbl",
+      "label": "Course Duration Label",
+      "default": "Live cohort. Real catalogs. Measurable outcomes from week one."
+    },
+    {
+      "type": "text",
+      "id": "course_stat1_val",
+      "label": "Course Stat 1 Value",
+      "default": "2,400+"
+    },
+    {
+      "type": "text",
+      "id": "course_stat1_lbl",
+      "label": "Course Stat 1 Label",
+      "default": "Founders trained"
+    },
+    {
+      "type": "text",
+      "id": "course_stat2_val",
+      "label": "Course Stat 2 Value",
+      "default": "4.9 ★"
+    },
+    {
+      "type": "text",
+      "id": "course_stat2_lbl",
+      "label": "Course Stat 2 Label",
+      "default": "Average rating"
+    },
+    {
+      "type": "header",
+      "content": "Footer Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_footer",
+      "label": "Show Footer",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "footer_bg_text",
+      "label": "Footer Background Text",
+      "default": "Walbayzon"
+    },
+    {
+      "type": "text",
+      "id": "footer_logo_text",
+      "label": "Footer Logo Text",
+      "default": "Walbayzon"
+    },
+    {
+      "type": "textarea",
+      "id": "footer_logo_desc",
+      "label": "Footer Logo Description",
+      "default": "The #1 trusted partner in brand building. Helping ambitious founders scale on the world's largest marketplaces."
+    },
+    {
+      "type": "text",
+      "id": "footer_cta_sub",
+      "label": "Footer CTA Subtitle",
+      "default": "— Let's build together"
+    },
+    {
+      "type": "text",
+      "id": "footer_cta_title",
+      "label": "Footer CTA Title",
+      "default": "Ready to scale your brand globally?"
+    },
+    {
+      "type": "textarea",
+      "id": "footer_cta_desc",
+      "label": "Footer CTA Description",
+      "default": "Partner with the team behind 100+ category-leading brands on Amazon, Flipkart & beyond."
+    },
+    {
+      "type": "text",
+      "id": "footer_btn1_text",
+      "label": "Footer Button 1 Text",
+      "default": "Book a free strategy call"
+    },
+    {
+      "type": "url",
+      "id": "footer_btn1_url",
+      "label": "Footer Button 1 URL"
+    },
+    {
+      "type": "text",
+      "id": "footer_btn2_text",
+      "label": "Footer Button 2 Text",
+      "default": "hello@walbayzon.com"
+    },
+    {
+      "type": "url",
+      "id": "footer_btn2_url",
+      "label": "Footer Button 2 URL"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "platform",
+      "name": "Marquee Platform",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Platform Name",
+          "default": "Amazon"
+        }
+      ]
+    },
+    {
+      "type": "service",
+      "name": "Service Card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "emoji",
+          "label": "Service Card Emoji",
+          "default": "📦"
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Service Card Tag/Index",
+          "default": "01"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Service Title",
+          "default": "Marketplace Launch"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Service Description",
+          "default": "From listing to launch — we set up your storefront on every major marketplace with conversion-first creative."
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "name": "Stats Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Stat Value",
+          "default": "₹500Cr+"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Stat Label",
+          "default": "Brand revenue generated"
+        }
+      ]
+    },
+    {
+      "type": "step",
+      "name": "Process Step",
+      "settings": [
+        {
+          "type": "text",
+          "id": "number",
+          "label": "Step Number",
+          "default": "01"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Step Title",
+          "default": "Discover"
+        },
+        {
+          "type": "textarea",
+          "id": "desc",
+          "label": "Step Description",
+          "default": "We audit your catalog, category and competitors to map the highest-leverage opportunities."
+        }
+      ]
+    },
+    {
+      "type": "testimonial",
+      "name": "Testimonial Card",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Quote",
+          "default": "Walbayzon rebuilt our Amazon presence from the ground up. We 4× revenue in eight months without expanding our ad budget."
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Author Name",
+          "default": "Aarav Mehta"
+        },
+        {
+          "type": "text",
+          "id": "role",
+          "label": "Author Role",
+          "default": "Founder, Crocon Home"
+        },
+        {
+          "type": "range",
+          "id": "stars",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "label": "Stars",
+          "default": 5
+        }
+      ]
+    },
+    {
+      "type": "footer_menu",
+      "name": "Footer Link Column",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Column Title",
+          "default": "Links"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Select Menu Link List"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Walbayzon Full Landing",
+      "blocks": [
+        { "type": "platform", "settings": { "title": "Amazon" } },
+        { "type": "platform", "settings": { "title": "Flipkart" } },
+        { "type": "platform", "settings": { "title": "Meesho" } },
+        { "type": "platform", "settings": { "title": "JioMart" } },
+        { "type": "platform", "settings": { "title": "Ajio" } },
+        { "type": "platform", "settings": { "title": "Noon" } },
+        { "type": "platform", "settings": { "title": "Myntra" } },
+        { "type": "platform", "settings": { "title": "Blinkit" } },
+        { "type": "platform", "settings": { "title": "Zepto" } },
+        { "type": "platform", "settings": { "title": "Alibaba" } },
+        { "type": "platform", "settings": { "title": "Walmart" } },
+        { "type": "platform", "settings": { "title": "Nykaa" } },
+        
+        { "type": "service", "settings": { "emoji": "🛍️", "tag": "01", "title": "Marketplace Launch", "description": "From listing to launch — we set up your storefront on every major marketplace with conversion-first creative." } },
+        { "type": "service", "settings": { "emoji": "📈", "tag": "02", "title": "Performance Ads", "description": "Sponsored Products, Brands & Display campaigns engineered to lower ACoS and compound revenue month over month." } },
+        { "type": "service", "settings": { "emoji": "🌐", "tag": "03", "title": "Global Expansion", "description": "Take your brand to Amazon US, UAE, KSA and beyond with localized creative, compliance and logistics." } },
+        { "type": "service", "settings": { "emoji": "✨", "tag": "04", "title": "Brand & Creative", "description": "A+ Content, Storefronts, lifestyle photography and video that makes shoppers stop scrolling." } },
+        { "type": "service", "settings": { "emoji": "📊", "tag": "05", "title": "Analytics & Insights", "description": "Custom dashboards that turn marketplace chaos into clear, weekly decisions for your team." } },
+        { "type": "service", "settings": { "emoji": "🚀", "tag": "06", "title": "Quick Commerce", "description": "Win the 10-minute shelf on Blinkit, Zepto & Instamart with assortment and pricing strategy." } },
+        
+        { "type": "stat", "settings": { "value": "₹500Cr+", "label": "Brand revenue generated" } },
+        { "type": "stat", "settings": { "value": "100+", "label": "Brands scaled globally" } },
+        { "type": "stat", "settings": { "value": "12+", "label": "Marketplaces mastered" } },
+        { "type": "stat", "settings": { "value": "6.4×", "label": "Average ROAS delivered" } },
+        
+        { "type": "step", "settings": { "number": "01", "title": "Discover", "desc": "We audit your catalog, category and competitors to map the highest-leverage opportunities." } },
+        { "type": "step", "settings": { "number": "02", "title": "Design", "desc": "A 90-day growth blueprint with creative, ad strategy and operations — built around your margins." } },
+        { "type": "step", "settings": { "number": "03", "title": "Deploy", "desc": "Our pod ships listings, A+ content and campaigns. You see early signal in weeks, not quarters." } },
+        { "type": "step", "settings": { "number": "04", "title": "Scale", "desc": "Compounding optimisation — bidding, assortment, geo-expansion — until you own the shelf." } },
+        
+        { "type": "testimonial", "settings": { "author": "Aarav Mehta", "role": "Founder, Crocon Home", "quote": "Walbayzon rebuilt our Amazon presence from the ground up. We 4× revenue in eight months without expanding our ad budget.", "stars": 5 } },
+        { "type": "testimonial", "settings": { "author": "Priya Nair", "role": "CEO, Tindora Wellness", "quote": "The team feels like an extension of ours. Sharp creative, sharper numbers — and zero hand-holding required.", "stars": 5 } },
+        { "type": "testimonial", "settings": { "author": "Kabir Singh", "role": "CMO, Norta Beauty", "quote": "From India to UAE in 90 days. The localisation playbook is genuinely best in class.", "stars": 5 } },
+        
+        { "type": "footer_menu", "settings": { "title": "Services" } },
+        { "type": "footer_menu", "settings": { "title": "Company" } },
+        { "type": "footer_menu", "settings": { "title": "Learn" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

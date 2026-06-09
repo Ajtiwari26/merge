@@ -1,0 +1,378 @@
+{{ 'walbayzon-custom-homepage.css' | asset_url | stylesheet_tag }}
+{% comment %}
+  Walbayzon Footer Section
+  Compatible with Shopify Theme Editor
+{% endcomment %}
+
+<footer class="relative overflow-hidden text-primary-foreground py-8" style="background: {{ section.settings.bg_gradient }}; color: {{ section.settings.text_color }};">
+  
+  <!-- Massive Background Text (Goprotoz-style fade) -->
+  {% if section.settings.bg_text != blank %}
+    <div class="w-full pt-12 sm:pt-16 lg:pt-24 select-none pointer-events-none" style="container-type:inline-size">
+      <div class="w-full whitespace-nowrap font-display font-bold leading-[0.75] select-none"
+           style="font-size:19cqw;
+                  letter-spacing:-0.04em;
+                  text-align:center;
+                  color: {{ section.settings.bg_text_color | default: '#ffffff' }};
+                  opacity: 0.18;
+                  -webkit-mask-image: linear-gradient(0deg, rgba(0,0,0,0) 0%, rgb(0,0,0) 100%);
+                  mask-image: linear-gradient(0deg, rgba(0,0,0,0) 0%, rgb(0,0,0) 100%);">
+        {{ section.settings.bg_text }}
+      </div>
+    </div>
+  {% endif %}
+
+  <div class="mx-auto max-w-7xl px-4 pb-12 pt-8 sm:px-5 sm:pb-16 lg:px-8">
+    
+    <!-- CTA Area -->
+    <div class="grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-20">
+      <div>
+        <p class="text-sm font-medium uppercase tracking-[0.2em]" style="color: {{ section.settings.accent_color }};">
+          {{ section.settings.cta_sub }}
+        </p>
+        <h2 class="mt-6 font-display text-3xl font-bold leading-[1.05] tracking-tight text-balance sm:text-4xl md:text-5xl lg:text-6xl" style="color: {{ section.settings.title_color }};">
+          {{ section.settings.cta_title }}
+        </h2>
+        <p class="mt-6 max-w-xl text-base opacity-75">
+          {{ section.settings.cta_desc }}
+        </p>
+      </div>
+      <div class="flex flex-col justify-end gap-4">
+        {% if section.settings.btn1_text != blank %}
+          <a href="{{ section.settings.btn1_url }}" class="group inline-flex items-center justify-between gap-3 rounded-full px-5 py-3 text-sm font-semibold text-primary transition-all hover:opacity-90"
+             style="background-color: {{ section.settings.accent_color }}; color: {{ section.settings.btn_text_color }};">
+            <span>{{ section.settings.btn1_text }}</span>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16">
+              <path d="M7 7h10v10"/><path d="M7 17 17 7"/>
+            </svg>
+          </a>
+        {% endif %}
+        {% if section.settings.btn2_text != blank %}
+          <a href="{{ section.settings.btn2_url }}" class="group inline-flex items-center justify-between gap-3 rounded-full border px-5 py-3 text-sm font-medium transition-all hover:text-brand-orange"
+             style="border-color: rgba(255,255,255,0.2); color: {{ section.settings.text_color }};">
+            <span class="flex min-w-0 items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-10 5L2 7"/></svg>
+              <span class="truncate">{{ section.settings.btn2_text }}</span>
+            </span>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16">
+              <path d="M7 7h10v10"/><path d="M7 17 17 7"/>
+            </svg>
+          </a>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Main Navigation Columns -->
+    <div class="mt-20 grid gap-12 border-t border-white/10 pt-16 md:grid-cols-2 lg:grid-cols-5" style="border-color: {{ section.settings.divider_color }};">
+      
+      <!-- Brand column -->
+      <div class="lg:col-span-2">
+        <div class="flex items-center gap-2.5 select-none">
+          {% if section.settings.logo != blank %}
+            <img src="{{ section.settings.logo | image_url: width: 150 }}" 
+                 alt="{{ section.settings.brand_name }}" 
+                 style="max-height: {{ section.settings.logo_max_height }}px;" 
+                 class="object-contain" />
+          {% else %}
+            <div class="grid h-10 w-10 place-items-center rounded-full bg-brand-orange" style="background-color: {{ section.settings.accent_color }};">
+              <span class="font-display text-base font-black text-primary" style="color: {{ section.settings.btn_text_color }};">W.</span>
+            </div>
+            <span class="font-display text-xl font-bold tracking-tight" style="color: {{ section.settings.title_color }};">{{ section.settings.brand_name }}</span>
+          {% endif %}
+          <span class="w-1.5 h-1.5 rounded-full bg-primary inline-block"></span>
+        </div>
+        <p class="mt-6 max-w-sm text-sm leading-relaxed opacity-65">
+          {{ section.settings.brand_desc }}
+        </p>
+        <div class="mt-4 text-[12px] font-semibold opacity-50 font-mono">
+          📧 {{ section.settings.contact_email | default: 'contact@walbayzon.com' }} | 📞 {{ section.settings.contact_phone | default: '+91 99195-78901' }}
+        </div>
+        
+        <!-- Social Icons -->
+        <div class="mt-8 flex items-center gap-2">
+          {% assign twitter_url = section.settings.social_twitter | default: "#" %}
+          {% assign instagram_url = section.settings.social_instagram | default: "#" %}
+          {% assign linkedin_url = section.settings.social_linkedin | default: "#" %}
+          {% assign youtube_url = section.settings.social_youtube | default: "#" %}
+
+          <a href="{{ twitter_url }}" aria-label="Twitter" class="grid h-10 w-10 place-items-center rounded-full border border-primary-foreground/15 transition-all hover:border-brand-orange hover:bg-brand-orange hover:text-primary" style="border-color: {{ section.settings.divider_color }};">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M18.244 2H21.5l-7.5 8.57L22.5 22h-6.812l-5.34-6.97L4.24 22H1l8.04-9.19L1.5 2h6.93l4.83 6.39Zm-1.193 18h1.83L7.04 4H5.084Z"/></svg>
+          </a>
+          <a href="{{ instagram_url }}" aria-label="Instagram" class="grid h-10 w-10 place-items-center rounded-full border border-primary-foreground/15 transition-all hover:border-brand-orange hover:bg-brand-orange hover:text-primary" style="border-color: {{ section.settings.divider_color }};">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37Z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+          </a>
+          <a href="{{ linkedin_url }}" aria-label="LinkedIn" class="grid h-10 w-10 place-items-center rounded-full border border-primary-foreground/15 transition-all hover:border-brand-orange hover:bg-brand-orange hover:text-primary" style="border-color: {{ section.settings.divider_color }};">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6Z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+          <a href="{{ youtube_url }}" aria-label="YouTube" class="grid h-10 w-10 place-items-center rounded-full border border-primary-foreground/15 transition-all hover:border-brand-orange hover:bg-brand-orange hover:text-primary" style="border-color: {{ section.settings.divider_color }};">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Links menu columns (from blocks) -->
+      {% for block in section.blocks %}
+        <div {{ block.shopify_attributes }}>
+          <h4 class="text-sm font-semibold uppercase tracking-[0.15em]" style="color: {{ section.settings.accent_color }};">
+            {{ block.settings.title }}
+          </h4>
+          <ul class="mt-5 space-y-3">
+            {% for link in linklists[block.settings.menu].links %}
+              <li>
+                <a href="{{ link.url }}" class="text-sm text-primary-foreground/70 hover:text-brand-orange transition-colors">
+                  {{ link.title }}
+                </a>
+              </li>
+            {% else %}
+              <!-- Defaults if no menu selected -->
+              {% assign col_title_lower = block.settings.title | downcase %}
+              {% if col_title_lower contains 'services' %}
+                <li><a href="/pages/services" class="text-sm text-primary-foreground/70 hover:text-brand-orange transition-colors">Amazon Growth</a></li>
+                <li><a href="/pages/services" class="text-sm text-primary-foreground/70 hover:text-brand-orange transition-colors">Flipkart Strategy</a></li>
+                <li><a href="/pages/services" class="text-sm text-primary-foreground/70 hover:text-brand-orange transition-colors">Meesho Scaling</a></li>
+                <li><a href="/pages/services" class="text-sm text-primary-foreground/70 hover:text-brand-orange transition-colors">Quick Commerce</a></li>
+                <li><a href="/pages/services" class="text-sm text-primary-foreground/70 hover:text-brand-orange transition-colors">International Expansion</a></li>
+              {% elsif col_title_lower contains 'company' %}
+                <li><a href="/pages/about-us" class="text-sm text-primary-foreground/70 hover:text-brand-orange transition-colors">About Us</a></li>
+                <li><a href="/pages/services" class="text-sm text-primary-foreground/70 hover:text-brand-orange transition-colors">Case Studies</a></li>
+                <li><a href="/pages/careers" class="text-sm text-primary-foreground/70 hover:text-brand-orange transition-colors">Careers</a></li>
+                <li><a href="/pages/about-us" class="text-sm text-primary-foreground/70 hover:text-brand-orange transition-colors">Press</a></li>
+                <li><a href="/pages/contact" class="text-sm text-primary-foreground/70 hover:text-brand-orange transition-colors">Contact</a></li>
+              {% elsif col_title_lower contains 'learn' %}
+                <li><a href="/pages/one-to-one-mentorship-program" class="text-sm text-primary-foreground/70 hover:text-brand-orange transition-colors">Mentorship</a></li>
+                <li><a href="/pages/e-commerce-export-mastercourse" class="text-sm text-primary-foreground/70 hover:text-brand-orange transition-colors">Mastercourse</a></li>
+                <li><a href="/blogs/news" class="text-sm text-primary-foreground/70 hover:text-brand-orange transition-colors">Blog</a></li>
+                <li><a href="/pages/services" class="text-sm text-primary-foreground/70 hover:text-brand-orange transition-colors">Free Resources</a></li>
+                <li><a href="/pages/contact" class="text-sm text-primary-foreground/70 hover:text-brand-orange transition-colors">Community</a></li>
+              {% else %}
+                {% assign sample_links = "Link 1,Link 2,Link 3,Link 4" | split: "," %}
+                {% for s_link in sample_links %}
+                  <li><a href="#" class="text-sm text-primary-foreground/70 hover:text-brand-orange transition-colors">{{ s_link }}</a></li>
+                {% endfor %}
+              {% endif %}
+            {% endfor %}
+          </ul>
+        </div>
+      {% endfor %}
+
+    </div>
+
+    <!-- Bottom copyrights -->
+    <div class="mt-16 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 sm:flex-row sm:items-center" style="border-color: {{ section.settings.divider_color }};">
+      <p class="text-xs opacity-50">
+        &copy; {{ "now" | date: "%Y" }} {{ section.settings.brand_name }}. {{ section.settings.footer_tagline }}
+      </p>
+      <div class="flex items-center gap-6 text-xs text-primary-foreground/50">
+        {% if section.settings.policy_menu != blank %}
+          {% for link in linklists[section.settings.policy_menu].links %}
+            <a href="{{ link.url }}" class="hover:text-brand-orange">{{ link.title }}</a>
+          {% endfor %}
+        {% else %}
+          <a href="/pages/privacy-policy" class="hover:text-brand-orange">Privacy</a>
+          <a href="/pages/terms-conditions" class="hover:text-brand-orange">Terms</a>
+          <a href="/pages/privacy-policy" class="hover:text-brand-orange">Cookies</a>
+        {% endif %}
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Walbayzon Footer",
+  "settings": [
+    {
+      "type": "text",
+      "id": "bg_text",
+      "label": "Huge Background Text",
+      "default": "Walbayzon"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo Image"
+    },
+    {
+      "type": "range",
+      "id": "logo_max_height",
+      "min": 15,
+      "max": 60,
+      "step": 5,
+      "unit": "px",
+      "label": "Logo Max Height",
+      "default": 30
+    },
+    {
+      "type": "text",
+      "id": "brand_name",
+      "label": "Brand Name",
+      "default": "Walbayzon"
+    },
+    {
+      "type": "textarea",
+      "id": "brand_desc",
+      "label": "Brand Description",
+      "default": "Scaling Indian brands on global marketplaces with strategic execution, FBA logistics management, and ROAS-focused advertising."
+    },
+    {
+      "type": "text",
+      "id": "contact_email",
+      "label": "Contact Email",
+      "default": "contact@walbayzon.com"
+    },
+    {
+      "type": "text",
+      "id": "contact_phone",
+      "label": "Contact Phone",
+      "default": "+91 99195-78901"
+    },
+    {
+      "type": "text",
+      "id": "cta_sub",
+      "label": "CTA Sub Title",
+      "default": "— Let's build together"
+    },
+    {
+      "type": "text",
+      "id": "cta_title",
+      "label": "CTA Title",
+      "default": "Ready to scale your brand globally?"
+    },
+    {
+      "type": "textarea",
+      "id": "cta_desc",
+      "label": "CTA Description",
+      "default": "Partner with the team behind 100+ category-leading brands on Amazon, Flipkart & beyond."
+    },
+    {
+      "type": "text",
+      "id": "btn1_text",
+      "label": "Button 1 Text",
+      "default": "Book a free strategy call"
+    },
+    {
+      "type": "url",
+      "id": "btn1_url",
+      "label": "Button 1 URL"
+    },
+    {
+      "type": "text",
+      "id": "btn2_text",
+      "label": "Button 2 Text (Email link)",
+      "default": "hello@walbayzon.com"
+    },
+    {
+      "type": "url",
+      "id": "btn2_url",
+      "label": "Button 2 URL (e.g. mailto:hello@walbayzon.com)"
+    },
+    {
+      "type": "text",
+      "id": "footer_tagline",
+      "label": "Footer Tagline",
+      "default": "Crafted with care in India."
+    },
+    {
+      "type": "link_list",
+      "id": "policy_menu",
+      "label": "Policies Menu"
+    },
+    {
+      "type": "text",
+      "id": "bg_gradient",
+      "label": "Background Gradient",
+      "default": "linear-gradient(135deg, oklch(0.22 0.025 50) 0%, oklch(0.16 0.02 45) 100%)"
+    },
+    {
+      "type": "color",
+      "id": "bg_text_color",
+      "label": "Huge Background Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title Text Color",
+      "default": "#fbf8f5"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#e7e5e4"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color",
+      "default": "#fc9f30"
+    },
+    {
+      "type": "color",
+      "id": "btn_text_color",
+      "label": "Button Text Color",
+      "default": "#1d1d1b"
+    },
+    {
+      "type": "color",
+      "id": "divider_color",
+      "label": "Dividers / Border Color",
+      "default": "rgba(255,255,255,0.35)"
+    },
+    {
+      "type": "header",
+      "content": "Social Media Links"
+    },
+    {
+      "type": "url",
+      "id": "social_twitter",
+      "label": "Twitter Link"
+    },
+    {
+      "type": "url",
+      "id": "social_instagram",
+      "label": "Instagram Link"
+    },
+    {
+      "type": "url",
+      "id": "social_linkedin",
+      "label": "LinkedIn Link"
+    },
+    {
+      "type": "url",
+      "id": "social_youtube",
+      "label": "YouTube Link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "menu_col",
+      "name": "Link Column",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Column Title",
+          "default": "Links"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu Link List"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Walbayzon Footer",
+      "blocks": [
+        { "type": "menu_col", "settings": { "title": "Services" } },
+        { "type": "menu_col", "settings": { "title": "Company" } },
+        { "type": "menu_col", "settings": { "title": "Learn" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,190 @@
+<section class="dashboard-slider-wrapper">
+  <h2 class="dashboard-title">Real Growth Dashboards</h2>
+
+  <div class="dashboard-slider" id="dashboardSlider">
+    {% for block in section.blocks %}
+      <div class="dashboard-slide">
+        <img
+          src="{{ block.settings.image | img_url: '800x' }}"
+          alt="Dashboard Result"
+          loading="lazy"
+        >
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="dashboard-dots" id="dashboardDots"></div>
+</section>
+
+<style>
+/* WRAPPER */
+.dashboard-slider-wrapper{
+  padding:90px 6%;
+  background:#ffffff;
+}
+
+/* TITLE */
+.dashboard-title{
+  text-align:center;
+  font-size:40px;
+  font-weight:600;
+  margin-bottom:55px;
+}
+
+/* SLIDER */
+.dashboard-slider{
+  display:flex;
+  gap:28px;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;
+  -webkit-overflow-scrolling:touch;
+}
+
+.dashboard-slider::-webkit-scrollbar{
+  display:none;
+}
+
+/* SLIDE */
+.dashboard-slide{
+  flex:0 0 calc(36% - 14px);
+  max-width:520px;
+  scroll-snap-align:start;
+  border-radius:22px;
+  background:#fff;
+  border:1.5px solid #e3ecff;
+  transition:transform .4s ease;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  height:auto;
+  overflow:hidden;
+}
+
+.dashboard-slide.active{
+  transform:scale(1.04);
+}
+
+.dashboard-slide img{
+  width:100%;
+  height:auto;
+  display:block;
+  object-fit:contain;
+  background:#fff;
+}
+
+/* DOTS */
+.dashboard-dots{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  margin-top:28px;
+}
+
+.dashboard-dots span{
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:#cfd9f1;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.dashboard-dots span.active{
+  background:#3b82f6;
+  transform:scale(1.2);
+}
+
+/* TABLET */
+@media(max-width:1024px){
+  .dashboard-slide{
+    flex:0 0 70%;
+  }
+}
+
+/* MOBILE */
+@media(max-width:768px){
+  .dashboard-title{
+    font-size:30px;
+    margin-bottom:35px;
+  }
+
+  .dashboard-slide{
+    flex:0 0 100%;
+  }
+}
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const slider = document.getElementById("dashboardSlider");
+  const dotsWrap = document.getElementById("dashboardDots");
+  const slides = slider.children;
+  const gap = 28;
+  let index = 0;
+  let interval;
+
+  /* CREATE DOTS */
+  [...slides].forEach((_, i) => {
+    const dot = document.createElement("span");
+    dot.addEventListener("click", () => moveTo(i));
+    dotsWrap.appendChild(dot);
+  });
+
+  function updateActive() {
+    [...slides].forEach(s => s.classList.remove("active"));
+    [...dotsWrap.children].forEach(d => d.classList.remove("active"));
+    slides[index].classList.add("active");
+    dotsWrap.children[index].classList.add("active");
+  }
+
+  function moveTo(i){
+    const slideWidth = slides[0].offsetWidth + gap;
+    index = i;
+    slider.scrollTo({ left: slideWidth * index, behavior:"smooth" });
+    updateActive();
+  }
+
+  function autoSlide(){
+    index = (index + 1) % slides.length;
+    moveTo(index);
+  }
+
+  /* AUTO SLIDE SPEED (ms) */
+  interval = setInterval(autoSlide, 3500);
+
+  /* PAUSE ON HOVER */
+  slider.addEventListener("mouseenter", () => clearInterval(interval));
+  slider.addEventListener("mouseleave", () => {
+    interval = setInterval(autoSlide, 3500);
+  });
+
+  updateActive();
+});
+</script>
+
+{% schema %}
+{
+  "name": "Dashboard Slider",
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Dashboard Image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Dashboard / Insta Post Image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Dashboard Slider"
+    }
+  ]
+}
+{% endschema %}

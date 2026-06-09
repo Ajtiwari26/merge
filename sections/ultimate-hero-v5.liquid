@@ -1,0 +1,146 @@
+<section class="wb-hero" style="background: {{ section.settings.bg }};">
+  <div class="wb-container">
+
+    <h1 class="wb-heading" 
+        style="color: {{ section.settings.text }}; font-size: {{ section.settings.heading_size }}px; font-family: {{ section.settings.font }};">
+      
+      {{ section.settings.line1 }}
+
+      <span class="wb-highlight">
+        {{ section.settings.line2 }}
+      </span>
+
+      {{ section.settings.line3 }}
+    </h1>
+
+    <p class="wb-subtext" style="font-size: {{ section.settings.sub_size }}px;">
+      {{ section.settings.subtext }}
+    </p>
+
+    <div class="wb-buttons">
+      <a href="{{ section.settings.btn1_link }}" class="wb-btn primary">
+        {{ section.settings.btn1 }}
+      </a>
+
+      <a href="{{ section.settings.btn2_link }}" class="wb-btn secondary">
+        {{ section.settings.btn2 }}
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<style>
+.wb-hero {
+  padding: 100px 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.wb-container {
+  max-width: 1100px;
+  margin: auto;
+}
+
+.wb-heading {
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.wb-highlight {
+  background: {{ section.settings.highlight_bg }};
+  color: {{ section.settings.highlight_text }};
+  padding: 8px 16px;
+  border-radius: 12px;
+  display: inline-block;
+  position: relative;
+  animation: float 3s ease-in-out infinite;
+  box-shadow: 0 10px 30px {{ section.settings.glow }};
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0px); }
+}
+
+.wb-subtext {
+  margin-top: 20px;
+  color: #666;
+}
+
+.wb-buttons {
+  margin-top: 30px;
+}
+
+.wb-btn {
+  padding: 14px 28px;
+  border-radius: 30px;
+  margin: 10px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.wb-btn.primary {
+  background: {{ section.settings.btn_bg }};
+  color: {{ section.settings.btn_text }};
+}
+
+.wb-btn.secondary {
+  border: 2px solid {{ section.settings.btn_bg }};
+  color: {{ section.settings.btn_bg }};
+}
+
+.wb-btn:hover {
+  transform: translateY(-3px);
+}
+
+/* Mobile */
+@media(max-width: 768px){
+  .wb-heading {
+    font-size: {{ section.settings.mobile_heading }}px !important;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Ultimate Hero Walbayzon",
+  "settings": [
+    { "type": "text", "id": "line1", "default": "The #1", "label": "Line 1" },
+    { "type": "text", "id": "line2", "default": "business growth", "label": "Highlight Text" },
+    { "type": "text", "id": "line3", "default": "platform", "label": "Line 3" },
+
+    { "type": "text", "id": "subtext", "default": "Scale your business globally with Walbayzon.", "label": "Subtext" },
+
+    { "type": "text", "id": "btn1", "default": "Get Started", "label": "Primary Button" },
+    { "type": "url", "id": "btn1_link", "label": "Primary Link" },
+
+    { "type": "text", "id": "btn2", "default": "Learn More", "label": "Secondary Button" },
+    { "type": "url", "id": "btn2_link", "label": "Secondary Link" },
+
+    { "type": "color", "id": "bg", "default": "#ffffff", "label": "Background" },
+    { "type": "color", "id": "text", "default": "#000000", "label": "Text Color" },
+
+    { "type": "color", "id": "highlight_bg", "default": "#22c55e", "label": "Highlight Background" },
+    { "type": "color", "id": "highlight_text", "default": "#000000", "label": "Highlight Text" },
+    { "type": "color", "id": "glow", "default": "#22c55e", "label": "Glow Color" },
+
+    { "type": "color", "id": "btn_bg", "default": "#000000", "label": "Button Background" },
+    { "type": "color", "id": "btn_text", "default": "#ffffff", "label": "Button Text" },
+
+    { "type": "range", "id": "heading_size", "min": 30, "max": 90, "step": 2, "default": 60, "label": "Heading Size" },
+    { "type": "range", "id": "mobile_heading", "min": 20, "max": 50, "step": 2, "default": 32, "label": "Mobile Heading" },
+    { "type": "range", "id": "sub_size", "min": 12, "max": 24, "step": 1, "default": 18, "label": "Subtext Size" },
+
+    { "type": "text", "id": "font", "default": "inherit", "label": "Font Family" }
+  ],
+  "presets": [
+    {
+      "name": "Ultimate Hero Walbayzon"
+    }
+  ]
+}
+{% endschema %}

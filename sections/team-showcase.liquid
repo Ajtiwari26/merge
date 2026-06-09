@@ -1,0 +1,137 @@
+{% schema %}
+{
+  "name": "Advanced Team Section",
+  "settings": [
+    {"type":"text","id":"heading","label":"Heading","default":"Meet Our Team"},
+    {"type":"text","id":"subheading","label":"Subheading","default":"The people behind the growth"},
+
+    {"type":"color","id":"bg_color","label":"Background Color","default":"#ffffff"},
+    {"type":"color","id":"card_color","label":"Card Background","default":"#f9fafb"},
+    {"type":"color","id":"text_color","label":"Text Color","default":"#111827"},
+    {"type":"color","id":"accent_color","label":"Accent Color","default":"#2563eb"}
+  ],
+
+  "blocks":[
+    {
+      "type":"team_member",
+      "name":"Team Member",
+      "settings":[
+        {"type":"image_picker","id":"image","label":"Image"},
+        {"type":"text","id":"name","label":"Name","default":"Member Name"},
+        {"type":"text","id":"role","label":"Role","default":"Role"},
+        {"type":"text","id":"tagline","label":"Tagline","default":"Short impactful line"},
+        {"type":"url","id":"linkedin","label":"LinkedIn Link"}
+      ]
+    }
+  ],
+
+  "presets":[{"name":"Advanced Team Section"}]
+}
+{% endschema %}
+
+<section class="team-adv" style="background: {{ section.settings.bg_color }}; color: {{ section.settings.text_color }};">
+  <div class="container">
+
+    <h2 class="heading">{{ section.settings.heading }}</h2>
+    <p class="subheading">{{ section.settings.subheading }}</p>
+
+    <div class="grid">
+      {% for block in section.blocks %}
+      <div class="card" style="background: {{ section.settings.card_color }};">
+
+        <div class="img-wrap">
+          {% if block.settings.image != blank %}
+          <img src="{{ block.settings.image | image_url: width: 600 }}">
+          {% endif %}
+
+          {% if block.settings.linkedin != blank %}
+          <a href="{{ block.settings.linkedin }}" class="linkedin" target="_blank">in</a>
+          {% endif %}
+        </div>
+
+        <div class="info">
+          <h3>{{ block.settings.name }}</h3>
+          <p class="role">{{ block.settings.role }}</p>
+          <p class="tagline">{{ block.settings.tagline }}</p>
+        </div>
+
+      </div>
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+
+<style>
+.team-adv {
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.heading {
+  font-size: 36px;
+  font-weight: 700;
+}
+
+.subheading {
+  margin-bottom: 50px;
+  opacity: 0.7;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 25px;
+}
+
+.card {
+  border-radius: 16px;
+  overflow: hidden;
+  transition: 0.3s ease;
+  position: relative;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.img-wrap {
+  position: relative;
+}
+
+.img-wrap img {
+  width: 100%;
+  display: block;
+}
+
+.linkedin {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: {{ section.settings.accent_color }};
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.info {
+  padding: 15px;
+}
+
+.info h3 {
+  margin: 0;
+}
+
+.role {
+  font-size: 13px;
+  opacity: 0.6;
+}
+
+.tagline {
+  font-size: 14px;
+  margin-top: 8px;
+}
+</style>

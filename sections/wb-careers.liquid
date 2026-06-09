@@ -1,0 +1,374 @@
+<section class="wb-careers">
+
+<div class="page-width">
+
+<div class="wb-intro">
+
+<h1>{{ section.settings.heading }}</h1>
+<p>{{ section.settings.subheading }}</p>
+
+</div>
+
+<h2 class="wb-title">{{ section.settings.jobs_heading }}</h2>
+
+<div class="wb-jobs">
+
+{% for block in section.blocks %}
+
+<div class="wb-job">
+
+<div class="wb-left">
+
+<h3>{{ block.settings.title }}</h3>
+
+<div class="wb-meta">
+
+<span>📍 {{ block.settings.location }}</span>
+<span>🏢 {{ block.settings.department }}</span>
+<span>🕒 {{ block.settings.type }}</span>
+
+</div>
+
+<p>{{ block.settings.short }}</p>
+
+</div>
+
+<div class="wb-right">
+
+<button onclick="toggleJob('job{{ forloop.index }}')">
+
+View →
+
+</button>
+
+</div>
+
+</div>
+
+
+<div id="job{{ forloop.index }}" class="wb-details">
+
+<div class="wb-desc">
+
+{{ block.settings.description }}
+
+</div>
+
+<button onclick="openCareerModal('{{ block.settings.title }}')" class="wb-apply">
+
+Apply for this role
+
+</button>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+
+<div id="careerModal" class="wb-modal">
+
+<div class="wb-form">
+
+<span class="wb-close" onclick="closeCareerModal()">×</span>
+
+<h3>{{ section.settings.form_heading }}</h3>
+
+<form action="https://formsubmit.co/{{ section.settings.email }}" method="POST" enctype="multipart/form-data">
+
+<input type="hidden" name="Position" id="jobPosition">
+
+<div class="wb-grid">
+
+<input type="text" name="Name" placeholder="Full Name" required>
+
+<input type="email" name="Email" placeholder="Email Address" required>
+
+<input type="tel" name="Phone" placeholder="Phone Number">
+
+<input type="text" name="Location" placeholder="Current Location">
+
+<input type="text" name="Experience" placeholder="Years of Experience">
+
+<input type="text" name="Portfolio" placeholder="LinkedIn / Portfolio">
+
+</div>
+
+<label>Upload Resume</label>
+
+<input type="file" name="Resume">
+
+<textarea name="Message" placeholder="Tell us about yourself"></textarea>
+
+<button type="submit">Submit Application</button>
+
+</form>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<style>
+
+.wb-intro{
+text-align:center;
+max-width:700px;
+margin:80px auto 50px;
+}
+
+.wb-intro h1{
+font-size:44px;
+margin-bottom:10px;
+}
+
+.wb-intro p{
+font-size:18px;
+color:#666;
+}
+
+.wb-title{
+text-align:center;
+font-size:32px;
+margin-bottom:40px;
+}
+
+.wb-jobs{
+max-width:900px;
+margin:auto;
+}
+
+.wb-job{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:30px 0;
+border-bottom:1px solid #eee;
+}
+
+.wb-job:hover{
+background:#fafafa;
+}
+
+.wb-left h3{
+font-size:22px;
+margin-bottom:8px;
+}
+
+.wb-meta{
+display:flex;
+gap:15px;
+font-size:14px;
+color:#555;
+margin-bottom:8px;
+}
+
+.wb-left p{
+color:#666;
+}
+
+.wb-right button{
+background:#111;
+color:#fff;
+padding:8px 16px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+.wb-details{
+display:none;
+padding:20px 0 40px;
+border-bottom:1px solid #eee;
+}
+
+.wb-desc{
+margin-bottom:15px;
+color:#555;
+}
+
+.wb-apply{
+background:#0f172a;
+color:#fff;
+padding:10px 20px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+.wb-modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.7);
+justify-content:center;
+align-items:center;
+}
+
+.wb-form{
+background:#fff;
+padding:40px;
+border-radius:12px;
+width:600px;
+position:relative;
+}
+
+.wb-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+}
+
+.wb-form input,
+.wb-form textarea{
+width:100%;
+padding:10px;
+margin-bottom:10px;
+border:1px solid #ddd;
+border-radius:6px;
+}
+
+.wb-form button{
+width:100%;
+background:black;
+color:white;
+padding:12px;
+border:none;
+border-radius:8px;
+}
+
+.wb-close{
+position:absolute;
+top:10px;
+right:15px;
+cursor:pointer;
+font-size:22px;
+}
+
+</style>
+
+
+
+<script>
+
+function toggleJob(id){
+
+var el=document.getElementById(id);
+
+if(el.style.display==="block"){
+el.style.display="none";
+}else{
+el.style.display="block";
+}
+
+}
+
+function openCareerModal(job){
+
+document.getElementById("careerModal").style.display="flex";
+
+document.getElementById("jobPosition").value=job;
+
+}
+
+function closeCareerModal(){
+
+document.getElementById("careerModal").style.display="none";
+
+}
+
+</script>
+
+
+
+{% schema %}
+
+{
+"name":"WB Careers",
+"settings":[
+{
+"type":"text",
+"id":"heading",
+"label":"Heading",
+"default":"Work With Walbayzon"
+},
+{
+"type":"text",
+"id":"subheading",
+"label":"Subheading",
+"default":"Join our growing ecommerce team."
+},
+{
+"type":"text",
+"id":"jobs_heading",
+"label":"Jobs Heading",
+"default":"Open Positions"
+},
+{
+"type":"text",
+"id":"form_heading",
+"label":"Form Heading",
+"default":"Apply for Position"
+},
+{
+"type":"text",
+"id":"email",
+"label":"Applications Email",
+"default":"careers@walbayzon.com"
+}
+],
+"blocks":[
+{
+"type":"job",
+"name":"Job",
+"settings":[
+{
+"type":"text",
+"id":"title",
+"label":"Job Title"
+},
+{
+"type":"text",
+"id":"department",
+"label":"Department"
+},
+{
+"type":"text",
+"id":"location",
+"label":"Location"
+},
+{
+"type":"text",
+"id":"type",
+"label":"Job Type"
+},
+{
+"type":"text",
+"id":"short",
+"label":"Short Description"
+},
+{
+"type":"richtext",
+"id":"description",
+"label":"Full Description"
+}
+]
+}
+],
+"presets":[
+{
+"name":"WB Careers"
+}
+]
+}
+
+{% endschema %}

@@ -1,0 +1,199 @@
+<section class="clients-wrapper">
+  <h2 class="clients-title">
+  Trusted by 100+ Growing & Established Brands Including
+</h2>
+
+
+  <div class="clients-grid">
+    {% for block in section.blocks %}
+    <div class="client-card">
+
+      <div class="client-image">
+        <img src="{{ block.settings.bg | img_url: '900x' }}">
+      </div>
+
+      <div class="client-logo">
+        <img src="{{ block.settings.logo | img_url: '300x' }}">
+      </div>
+
+      <div class="client-info">
+        <h3>{{ block.settings.name }}</h3>
+        <span>({{ block.settings.category }})</span>
+
+        <div class="client-icons">
+          {% if block.settings.website != blank %}
+          <a href="{{ block.settings.website }}" target="_blank">🌐</a>
+          {% endif %}
+          {% if block.settings.instagram != blank %}
+<a href="{{ block.settings.instagram }}" target="_blank" aria-label="Instagram">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M7.75 2C4.574 2 2 4.574 2 7.75v8.5C2 19.426 4.574 22 7.75 22h8.5C19.426 22 22 19.426 22 16.25v-8.5C22 4.574 19.426 2 16.25 2h-8.5zm0 2h8.5A3.75 3.75 0 0120 7.75v8.5A3.75 3.75 0 0116.25 20h-8.5A3.75 3.75 0 014 16.25v-8.5A3.75 3.75 0 017.75 4zm9.25 1.5a.75.75 0 100 1.5.75.75 0 000-1.5zM12 7a5 5 0 100 10 5 5 0 000-10zm0 2a3 3 0 110 6 3 3 0 010-6z"/>
+  </svg>
+</a>
+          {% endif %}
+        </div>
+      </div>
+
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<style>
+.clients-wrapper{
+  padding:100px 6%;
+  background:#fff;
+}
+
+.clients-title{
+  text-align:center;
+  font-size:42px;
+  font-weight:600;
+  margin-bottom:70px;
+}
+
+.clients-grid{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:30px;
+}
+
+.client-card{
+  border:1.5px solid #e3ecff;
+  border-radius:22px;
+  overflow:hidden;
+  text-align:center;
+  background:#fff;
+}
+
+.client-image img{
+  width:100%;
+  height:220px;
+  object-fit:cover;
+}
+
+.client-logo{
+  width:110px;
+  height:110px;
+  background:#fff;
+  border-radius:50%;
+  margin:-55px auto 0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid #e3ecff;
+}
+
+.client-logo img{
+  width:85px;
+}
+
+.client-info{
+  padding:20px 15px 25px;
+}
+
+.client-info h3{
+  font-size:17px;
+  font-weight:600;
+  margin-bottom:4px;
+}
+
+.client-info span{
+  font-size:14px;
+  color:#777;
+}
+
+.client-icons{
+  margin-top:12px;
+  display:flex;
+  justify-content:center;
+  gap:14px;
+  font-size:18px;
+}
+
+.client-icons a{
+  color:#000;
+  text-decoration:none;
+}
+
+@media(max-width:1100px){
+  .clients-grid{grid-template-columns:repeat(3,1fr);}
+}
+@media (max-width: 768px){
+
+  .clients-grid{
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 10px;
+  }
+
+  .clients-grid::-webkit-scrollbar{
+    display: none;
+  }
+
+  .client-card{
+    flex: 0 0 48%;
+    scroll-snap-align: start;
+  }
+
+}
+
+</style>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  if (window.innerWidth <= 768) {
+
+    const grid = document.querySelector(".clients-grid");
+    const cards = document.querySelectorAll(".client-card");
+
+    if (!grid || cards.length === 0) return;
+
+    let scrollAmount = cards[0].offsetWidth + 16;
+    let currentIndex = 0;
+
+    setInterval(() => {
+      currentIndex++;
+
+      if (currentIndex >= cards.length) {
+        currentIndex = 0;
+        grid.scrollTo({ left: 0, behavior: "smooth" });
+      } else {
+        grid.scrollTo({
+          left: scrollAmount * currentIndex,
+          behavior: "smooth"
+        });
+      }
+
+    }, 2500);
+
+  }
+
+});
+</script>
+
+{% schema %}
+{
+  "name": "Clients Showcase",
+  "blocks": [
+    {
+      "type": "client",
+      "name": "Client",
+      "settings": [
+        { "type": "image_picker", "id": "bg", "label": "Background Image" },
+        { "type": "image_picker", "id": "logo", "label": "Logo" },
+        { "type": "text", "id": "name", "label": "Client Name" },
+        { "type": "text", "id": "category", "label": "Category" },
+        { "type": "url", "id": "website", "label": "Website Link" },
+        { "type": "url", "id": "instagram", "label": "Instagram Link" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Clients Showcase" }
+  ]
+}
+{% endschema %}

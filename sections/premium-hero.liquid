@@ -1,0 +1,278 @@
+<style>
+.hero-v4 {
+  position: relative;
+  padding: {{ section.settings.padding_top }}px 20px {{ section.settings.padding_bottom }}px;
+  text-align: center;
+  overflow: hidden;
+  font-family: {{ section.settings.font_family }};
+}
+
+/* BACKGROUND */
+.hero-v4::before {
+  content: "";
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    120deg,
+    {{ section.settings.bg1 }},
+    {{ section.settings.bg2 }},
+    {{ section.settings.bg3 }},
+    {{ section.settings.bg1 }}
+  );
+  animation: bgMove {{ section.settings.bg_speed }}s linear infinite;
+  z-index: 1;
+}
+
+@keyframes bgMove {
+  0% { transform: translate(-20%, -20%); }
+  50% { transform: translate(-50%, -50%); }
+  100% { transform: translate(-20%, -20%); }
+}
+
+/* CONTENT */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: {{ section.settings.content_width }}px;
+  margin: auto;
+  color: {{ section.settings.text_color }};
+}
+
+/* HEADING */
+.hero-v4 h1 {
+  font-size: {{ section.settings.heading_size }}px;
+  font-weight: {{ section.settings.heading_weight }};
+  line-height: 1.2;
+  margin-bottom: 15px;
+}
+
+/* ANIMATED TEXT */
+.animated-text {
+  background: linear-gradient(
+    90deg,
+    {{ section.settings.gradient1 }},
+    {{ section.settings.gradient2 }}
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* CURSOR */
+.cursor {
+  display: inline-block;
+  width: 3px;
+  height: 1em;
+  background: {{ section.settings.text_color }};
+  margin-left: 5px;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* SUBTEXT */
+.hero-v4 p {
+  font-size: {{ section.settings.subtext_size }}px;
+  opacity: {{ section.settings.subtext_opacity }};
+  margin-top: 15px;
+}
+
+/* BUTTONS */
+.hero-buttons {
+  margin-top: 30px;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: {{ section.settings.btn_padding }}px {{ section.settings.btn_padding_x }}px;
+  border-radius: {{ section.settings.btn_radius }}px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.btn-primary {
+  background: {{ section.settings.btn_bg }};
+  color: {{ section.settings.btn_text }};
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px) scale(1.05);
+}
+
+.btn-secondary {
+  border: 1px solid {{ section.settings.btn_border }};
+  color: {{ section.settings.btn_border }};
+}
+
+.btn-secondary:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+/* FLOATING CARDS */
+.floating-card {
+  position: absolute;
+  padding: 15px 20px;
+  border-radius: 18px;
+  backdrop-filter: blur(15px);
+  background: {{ section.settings.card_bg }};
+  color: {{ section.settings.card_text }};
+  font-size: {{ section.settings.card_size }}px;
+  animation: float 6s ease-in-out infinite;
+}
+
+.card1 { top: 20%; left: 10%; }
+.card2 { top: 60%; right: 10%; animation-delay: 2s; }
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+/* MOBILE */
+@media(max-width:768px){
+  .hero-v4 h1 {
+    font-size: {{ section.settings.mobile_heading }}px;
+  }
+
+  .floating-card {
+    display: none;
+  }
+}
+</style>
+
+<div class="hero-v4">
+
+  <div class="floating-card card1">{{ section.settings.card1 }}</div>
+  <div class="floating-card card2">{{ section.settings.card2 }}</div>
+
+  <div class="hero-content">
+
+    <h1>
+      {{ section.settings.heading_before }}
+      <span id="type-text"></span>
+      <span class="cursor"></span>
+    </h1>
+
+    <p>{{ section.settings.subtext }}</p>
+
+    <div class="hero-buttons">
+      <a href="{{ section.settings.btn1_link }}" class="btn btn-primary">
+        {{ section.settings.btn1_text }}
+      </a>
+      <a href="{{ section.settings.btn2_link }}" class="btn btn-secondary">
+        {{ section.settings.btn2_text }}
+      </a>
+    </div>
+
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+  const words = "{{ section.settings.words }}".split(",");
+  let i = 0;
+  let j = 0;
+  let currentWord = "";
+  let isDeleting = false;
+  const speed = {{ section.settings.speed }};
+  const el = document.getElementById("type-text");
+
+  function typeEffect() {
+    currentWord = words[i];
+
+    if (isDeleting) {
+      el.innerText = currentWord.substring(0, j--);
+    } else {
+      el.innerText = currentWord.substring(0, j++);
+    }
+
+    if (!isDeleting && j === currentWord.length) {
+      isDeleting = true;
+      setTimeout(typeEffect, 1200);
+      return;
+    }
+
+    if (isDeleting && j === 0) {
+      isDeleting = false;
+      i = (i + 1) % words.length;
+    }
+
+    setTimeout(typeEffect, isDeleting ? speed / 2 : speed);
+  }
+
+  typeEffect();
+});
+</script>
+
+{% schema %}
+{
+  "name": "Ultra Hero V4",
+  "settings": [
+
+    { "type": "text", "id": "heading_before", "label": "Heading Before", "default": "Your Trusted Partner in" },
+    { "type": "text", "id": "words", "label": "Animated Words", "default": "Brand Growth,Ecommerce Scaling,Global Selling" },
+
+    { "type": "range", "id": "speed", "min": 50, "max": 200, "step": 10, "default": 100, "label": "Typing Speed" },
+
+    { "type": "text", "id": "subtext", "label": "Subtext", "default": "Scale your business globally with Walbayzon." },
+
+    { "type": "text", "id": "btn1_text", "default": "Get Started", "label": "Primary Button" },
+    { "type": "url", "id": "btn1_link", "label": "Primary Link" },
+
+    { "type": "text", "id": "btn2_text", "default": "Learn More", "label": "Secondary Button" },
+    { "type": "url", "id": "btn2_link", "label": "Secondary Link" },
+
+    { "type": "color", "id": "bg1", "default": "#0f172a", "label": "Background 1" },
+    { "type": "color", "id": "bg2", "default": "#1e3a8a", "label": "Background 2" },
+    { "type": "color", "id": "bg3", "default": "#22c55e", "label": "Background 3" },
+
+    { "type": "color", "id": "text_color", "default": "#ffffff", "label": "Text Color" },
+
+    { "type": "range", "id": "heading_size", "min": 28, "max": 80, "step": 2, "default": 54, "label": "Heading Size" },
+    { "type": "range", "id": "mobile_heading", "min": 20, "max": 50, "step": 2, "default": 32, "label": "Mobile Heading" },
+
+    { "type": "range", "id": "subtext_size", "min": 12, "max": 24, "step": 1, "default": 18, "label": "Subtext Size" },
+
+    { "type": "range", "id": "heading_weight", "min": 300, "max": 900, "step": 100, "default": 800, "label": "Font Weight" },
+
+    { "type": "text", "id": "font_family", "default": "inherit", "label": "Font Family (CSS)" },
+
+    { "type": "range", "id": "padding_top", "min": 50, "max": 200, "step": 10, "default": 120, "label": "Top Padding" },
+    { "type": "range", "id": "padding_bottom", "min": 50, "max": 200, "step": 10, "default": 120, "label": "Bottom Padding" },
+
+    { "type": "range", "id": "content_width", "min": 500, "max": 1200, "step": 50, "default": 900, "label": "Content Width" },
+
+    { "type": "color", "id": "gradient1", "default": "#ffffff", "label": "Gradient Color 1" },
+    { "type": "color", "id": "gradient2", "default": "#cccccc", "label": "Gradient Color 2" },
+
+    { "type": "color", "id": "btn_bg", "default": "#ffffff", "label": "Primary Button BG" },
+    { "type": "color", "id": "btn_text", "default": "#000000", "label": "Primary Button Text" },
+    { "type": "color", "id": "btn_border", "default": "#ffffff", "label": "Secondary Border" },
+
+    { "type": "range", "id": "btn_padding", "min": 8, "max": 20, "step": 2, "default": 14, "label": "Button Padding Y" },
+    { "type": "range", "id": "btn_padding_x", "min": 10, "max": 40, "step": 2, "default": 28, "label": "Button Padding X" },
+    { "type": "range", "id": "btn_radius", "min": 5, "max": 30, "step": 1, "default": 14, "label": "Button Radius" },
+
+    { "type": "color", "id": "card_bg", "default": "rgba(255,255,255,0.1)", "label": "Card Background" },
+    { "type": "color", "id": "card_text", "default": "#ffffff", "label": "Card Text" },
+
+    { "type": "text", "id": "card1", "default": "🚀 Scale Globally", "label": "Floating Card 1" },
+    { "type": "text", "id": "card2", "default": "📈 Boost Sales", "label": "Floating Card 2" },
+
+    { "type": "range", "id": "card_size", "min": 12, "max": 20, "step": 1, "default": 14, "label": "Card Font Size" },
+
+    { "type": "range", "id": "bg_speed", "min": 5, "max": 20, "step": 1, "default": 12, "label": "Background Animation Speed" }
+
+  ],
+  "presets": [
+    { "name": "Ultra Hero V4" }
+  ]
+}
+{% endschema %}

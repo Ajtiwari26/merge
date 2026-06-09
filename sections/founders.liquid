@@ -1,0 +1,234 @@
+{% schema %}
+{
+  "name": "Founders Premium",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Meet The Founders"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Meet the people behind the brand"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "founder",
+      "name": "Founder",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Founder Image"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Founder Name"
+        },
+        {
+          "type": "text",
+          "id": "role",
+          "label": "Role",
+          "default": "Co-Founder"
+        },
+        {
+          "type": "url",
+          "id": "instagram",
+          "label": "Instagram Link"
+        },
+        {
+          "type": "url",
+          "id": "linkedin",
+          "label": "LinkedIn Link"
+        },
+        {
+          "type": "range",
+          "id": "name_size",
+          "min": 14,
+          "max": 30,
+          "step": 1,
+          "default": 18,
+          "label": "Name Font Size"
+        },
+        {
+          "type": "range",
+          "id": "role_size",
+          "min": 12,
+          "max": 22,
+          "step": 1,
+          "default": 14,
+          "label": "Role Font Size"
+        },
+        {
+          "type": "checkbox",
+          "id": "bold_name",
+          "label": "Bold Name",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "italic_role",
+          "label": "Italic Role",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Founders Premium"
+    }
+  ]
+}
+{% endschema %}
+
+<style>
+.founders-section {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.founders-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+  max-width: 900px;
+  margin: auto;
+}
+
+.founder-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  transition: 0.3s;
+}
+
+.founder-card:hover {
+  transform: translateY(-5px);
+}
+
+.founder-image {
+  width: 100%;
+  aspect-ratio: 1 / 1; /* Instagram style */
+  overflow: hidden;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+.founder-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.founder-name {
+  margin: 5px 0;
+}
+
+.founder-role {
+  color: #777;
+  margin-bottom: 10px;
+}
+
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.social-icons a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #f2f2f2;
+  transition: 0.3s;
+}
+
+.social-icons a:hover {
+  background: #000;
+}
+
+.social-icons svg {
+  width: 16px;
+  height: 16px;
+  fill: #000;
+}
+
+.social-icons a:hover svg {
+  fill: #fff;
+}
+
+/* MOBILE */
+@media screen and (max-width: 749px) {
+  .founders-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+
+<div class="founders-section">
+  <h2>{{ section.settings.heading }}</h2>
+  <p>{{ section.settings.subheading }}</p>
+
+  <div class="founders-grid">
+    {% for block in section.blocks %}
+      <div class="founder-card">
+
+        <div class="founder-image">
+          {% if block.settings.image %}
+            {{ block.settings.image | image_url: width: 600 | image_tag }}
+          {% endif %}
+        </div>
+
+        <h3 class="founder-name"
+          style="
+            font-size: {{ block.settings.name_size }}px;
+            {% if block.settings.bold_name %}font-weight:700;{% endif %}
+          ">
+          {{ block.settings.name }}
+        </h3>
+
+        <p class="founder-role"
+          style="
+            font-size: {{ block.settings.role_size }}px;
+            {% if block.settings.italic_role %}font-style:italic;{% endif %}
+          ">
+          {{ block.settings.role }}
+        </p>
+
+        <div class="social-icons">
+
+          {% if block.settings.instagram != blank %}
+          <a href="{{ block.settings.instagram }}" target="_blank">
+            <!-- Instagram SVG -->
+            <svg viewBox="0 0 24 24">
+              <path d="M7 2C4.2 2 2 4.2 2 7v10c0 2.8 2.2 5 5 5h10c2.8 0 5-2.2 5-5V7c0-2.8-2.2-5-5-5H7zm5 5a5 5 0 110 10 5 5 0 010-10zm6.5-.8a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z"/>
+            </svg>
+          </a>
+          {% endif %}
+
+          {% if block.settings.linkedin != blank %}
+          <a href="{{ block.settings.linkedin }}" target="_blank">
+            <!-- LinkedIn SVG -->
+            <svg viewBox="0 0 24 24">
+              <path d="M4 3a2 2 0 100 4 2 2 0 000-4zm0 4H2v14h4V7zm6 0H8v14h4v-7c0-4 5-4 5 0v7h4v-8c0-6-7-5.8-9-2.8V7z"/>
+            </svg>
+          </a>
+          {% endif %}
+
+        </div>
+
+      </div>
+    {% endfor %}
+  </div>
+</div>
